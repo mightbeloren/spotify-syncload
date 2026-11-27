@@ -1,0 +1,18 @@
+# Local environment and caches
+.venv/
+.cache/
+bin/
+__pycache__/
+*.py[cod]
+
+# Downloaded audio (large, regenerable)
+music/
+
+# Logs and raw API dumps
+logs/
+*.log
+data/playlist.json
+
+# OS cruft
+.DS_Store
+Thumbs.db
