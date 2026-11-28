@@ -1,5 +1,5 @@
 ---
-name: Cloud Sync
+name: Spotify Syncload
 description: Run or report Spotify playlist syncs for the spotify-syncload repo.
 ---
 

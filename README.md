@@ -108,5 +108,5 @@ Every Spotify script accepts `--playlist <name-or-id>`:
 ## Agent instructions
 
 - `AGENTS.md` — rules and command explanations for agents
-- `.opencode/skills/cloud-sync/SKILL.md` — OpenCode skill
+- `.opencode/skills/spotify-syncload/SKILL.md` — OpenCode skill
 - `/home/loren/Work/opencode.json` — registers the skill under `~/Work`

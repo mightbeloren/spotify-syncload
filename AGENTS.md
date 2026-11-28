@@ -138,5 +138,5 @@ If `download_running` is non-empty, say so first.
 - `scripts/playlists.py` — add/remove/list playlists.
 - `scripts/repair.py` — missing-file detection and review refresh.
 - `spotify/README.md` — downloader details.
-- `.opencode/skills/cloud-sync/SKILL.md` — OpenCode skill.
+- `.opencode/skills/spotify-syncload/SKILL.md` — OpenCode skill.
 - `/home/loren/Work/opencode.json` — registers the skill under `~/Work`.
