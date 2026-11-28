@@ -65,11 +65,17 @@ def _running_downloads() -> list[str]:
         if not proc.name.isdigit():
             continue
         try:
-            cmdline = (proc / "cmdline").read_bytes().replace(b"\x00", b" ").decode(errors="ignore")
+            args = [
+                part.decode(errors="ignore")
+                for part in (proc / "cmdline").read_bytes().split(b"\x00")
+                if part
+            ]
         except OSError:
             continue
-        if "spotify/scripts/download.py" in cmdline:
-            found.append(cmdline.strip())
+        if not args or "python" not in Path(args[0]).name:
+            continue
+        if any(arg.endswith("spotify/scripts/download.py") for arg in args):
+            found.append(" ".join(args))
     return found
 
 
