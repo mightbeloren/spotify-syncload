@@ -20,7 +20,7 @@ from mutagen.id3 import APIC, ID3, TALB, TIT2, TPE1, TRCK, USLT
 from mutagen.mp3 import MP3
 from mutagen.flac import FLAC, Picture
 
-from common import DOWNLOAD_TMP, YT_CACHE, get_playlist
+from common import DOWNLOAD_TMP, YT_CACHE, get_playlist, sanitize
 FFMPEG = "/usr/bin/ffmpeg"
 
 
