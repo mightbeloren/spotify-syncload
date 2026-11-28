@@ -136,7 +136,7 @@ pkg update && pkg install python ffmpeg curl nodejs
 termux-setup-storage
 mkdir -p ~/storage/music/spotify-syncload
 
-git clone <private-repo-url> ~/spotify-syncload
+git clone https://github.com/mightbeloren/spotify-syncload.git ~/spotify-syncload
 cd ~/spotify-syncload
 python -m venv .venv
 .venv/bin/pip install spotapi==1.2.8 yt-dlp==2026.11.23 \
