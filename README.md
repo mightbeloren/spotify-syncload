@@ -57,7 +57,8 @@ PIP_CACHE_DIR="$PWD/.cache/pip" TMPDIR="$PWD/.cache/tmp" \
     yt-dlp==2026.11.23 \
     yt-dlp-ejs==0.8.0 \
     mutagen==1.48.1 \
-    requests==2.34.2
+    requests==2.34.2 \
+    pymongo redis websockets
 ```
 
 System tools still needed: `curl` and `ffmpeg` (`yt-dlp` lives in the venv).

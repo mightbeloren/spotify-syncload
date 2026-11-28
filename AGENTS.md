@@ -158,7 +158,7 @@ python3 -m venv .venv
 PIP_CACHE_DIR="$PWD/.cache/pip" TMPDIR="$PWD/.cache/tmp" \
   .venv/bin/python -m pip install \
     mega.py-v2 spotapi==1.2.8 yt-dlp==2026.11.23 yt-dlp-ejs==0.8.0 \
-    mutagen==1.48.1 requests==2.34.2
+    mutagen==1.48.1 requests==2.34.2 pymongo redis websockets
 ```
 
 A fresh clone has no audio, cookies, MEGA session, or SoundCloud

@@ -17,6 +17,20 @@ from common import DATA, PLAYLIST_ID, ROOT
 
 def main() -> None:
     wanted_path = DATA / "wanted.csv"
+    scripts = ROOT / "scripts"
+    if not wanted_path.exists() or wanted_path.stat().st_size == 0:
+        print("wanted.csv missing; creating initial playlist snapshot", flush=True)
+        subprocess.run([sys.executable, str(scripts / "fetch.py")], check=True)
+        print("fresh start: matching and downloading all playlist items", flush=True)
+        subprocess.run([sys.executable, str(scripts / "match.py")], check=True)
+        subprocess.run(
+            [
+                sys.executable, str(scripts / "download.py"),
+                "--format", "m4a", "--workers", "4", "--fragments", "4",
+            ],
+            check=True,
+        )
+        return
     old = list(csv.DictReader(wanted_path.open(encoding="utf-8")))
     known = {row["spotify_uri"] for row in old}
     fields = list(old[0].keys())
