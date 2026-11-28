@@ -1,1 +1,367 @@
 idx,name,status,file,error
+49,Meek Mill x Not Allowed ,skipped-unavailable,,
+116,,skipped-unavailable,,
+256,,skipped-unavailable,,
+334,Cigarettes and Sex,no-match,,
+2,I'm God,failed,,DownloadError: ERROR: unable to download video data: HTTP Error 403: Forbidden
+1,Goth,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/001 - Sidewalks and Skeletons - Goth.flac,cover=1 lyrics=1
+3,Vanished,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/003 - Crystal Castles - Vanished.flac,cover=1 lyrics=1
+5,Under Your Spell,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/005 - Snow Strippers - Under Your Spell.flac,cover=1 lyrics=1
+6,Untrust Us,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/006 - Crystal Castles - Untrust Us.flac,cover=1 lyrics=1
+8,Borderline,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/008 - Tame Impala - Borderline.flac,cover=1 lyrics=1
+7,U Weren't Here I Really Miss You,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/007 - Cult Member - U Weren't Here I Really Miss You.flac,cover=1 lyrics=1
+4,Resonance,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/004 - Home - Resonance.flac,cover=1 lyrics=0
+9,The Lost Soul Down,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/009 - NBSPLV - The Lost Soul Down.flac,cover=1 lyrics=1
+10,Headlock,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/010 - Imogen Heap - Headlock.flac,cover=1 lyrics=1
+11,Heartbeat,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/011 - Childish Gambino - Heartbeat.flac,cover=1 lyrics=1
+12,DANCE...,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/012 - Slayyyter - DANCE.flac,cover=1 lyrics=1
+16,Loser,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/016 - Tame Impala - Loser.flac,cover=1 lyrics=1
+14,Suffocation,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/014 - Crystal Castles - Suffocation.flac,cover=1 lyrics=1
+13,Needs,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/013 - Verzache - Needs.flac,cover=1 lyrics=1
+17,Killshot,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/017 - Magdalena Bay - Killshot.flac,cover=1 lyrics=1
+18,Les,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/018 - Childish Gambino - Les.flac,cover=1 lyrics=1
+19,LEGACY,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/019 - PIXY - LEGACY.flac,cover=1 lyrics=1
+15,Brooklynbloodpop! x Vacation bible school,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/015 - Stady - Brooklynbloodpop! x Vacation bible school.flac,cover=1 lyrics=0
+23,Fever,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/023 - Buckshot - Fever.flac,cover=1 lyrics=1
+20,Mrs Magic,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/020 - Strawberry Guy - Mrs Magic.flac,cover=1 lyrics=1
+22,welcome and goodbye,ok,"/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/022 - Dream, Ivory - welcome and goodbye.flac",cover=1 lyrics=1
+25,Telephones,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/025 - Vacations - Telephones.flac,cover=1 lyrics=1
+24,Tek It,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/024 - Cafuné - Tek It.flac,cover=1 lyrics=1
+26,My Kind of Woman,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/026 - Mac DeMarco - My Kind of Woman.flac,cover=1 lyrics=1
+21,Something About You,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/021 - Eyedress - Something About You.flac,cover=1 lyrics=0
+27,Feel Good Inc.,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/027 - Gorillaz - Feel Good Inc.flac,cover=1 lyrics=1
+28,INVISIBLE,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/028 - Duran Duran - INVISIBLE.flac,cover=1 lyrics=1
+29,#BrooklynBloodPop!,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/029 - SyKo - #BrooklynBloodPop!.flac,cover=1 lyrics=1
+32,Chamber Of Reflection,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/032 - Mac DeMarco - Chamber Of Reflection.flac,cover=1 lyrics=1
+33,Not Allowed,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/033 - TV Girl - Not Allowed.flac,cover=1 lyrics=1
+34,Her,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/034 - The American Dawn - Her.flac,cover=1 lyrics=1
+35,Mary,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/035 - Alex G - Mary.flac,cover=1 lyrics=1
+31,Molly,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/031 - jxyytf.mp3 - Molly.flac,cover=1 lyrics=0
+36,worry - Slowed,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/036 - LONOWN - worry - Slowed.flac,cover=1 lyrics=1
+37,Loverboy,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/037 - A-Wall - Loverboy.flac,cover=1 lyrics=1
+39,Let Go,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/039 - Ark Patrol - Let Go.flac,cover=1 lyrics=1
+38,pursuit - super slowed,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/038 - isq - pursuit - super slowed.flac,cover=1 lyrics=0
+41,Hero,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/041 - Michael Kiwanuka - Hero.flac,cover=1 lyrics=1
+40,Eternal Youth,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/040 - RŮDE - Eternal Youth.flac,cover=1 lyrics=0
+42,Comfort Chain,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/042 - Instupendo - Comfort Chain.flac,cover=1 lyrics=0
+43,Let Go - Slowed to perfection,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/043 - Ark Patrol - Let Go - Slowed to perfection.flac,cover=1 lyrics=0
+44,School Rooftop (Bird Sounds),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/044 - Hisohkah - School Rooftop (Bird Sounds).flac,cover=1 lyrics=0
+47,Meant To Be,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/047 - Cuntsniffer - Meant To Be.flac,cover=1 lyrics=1
+45,still love you - Slowed,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/045 - GLM-RST - still love you - Slowed.flac,cover=1 lyrics=0
+46,Space II - Raw,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/046 - Dorian Concept - Space II - Raw.flac,cover=1 lyrics=0
+48,strangers,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/048 - proderics - strangers.flac,cover=1 lyrics=1
+52,Warmpop,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/052 - ESPRIT 空想 - Warmpop.flac,cover=1 lyrics=1
+30,Please Destroy Me,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/030 - vampcult - Please Destroy Me.flac,cover=1 lyrics=0
+50,retire (final),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/050 - Alvedon - retire (final).flac,cover=1 lyrics=0
+51,comfort chain - Ambient,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/051 - Inan - comfort chain - Ambient.flac,cover=1 lyrics=0
+53,Stray.wav (super slowed),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/053 - $undown - Stray.wav (super slowed).flac,cover=1 lyrics=0
+54,magic,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/054 - Medasin - magic.flac,cover=1 lyrics=0
+55,All For Nothing,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/055 - Zachariehs - All For Nothing.flac,cover=1 lyrics=0
+56,medasin (slowed + rewerb),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/056 - waiting room in heaven - medasin (slowed + rewerb).flac,cover=1 lyrics=0
+57,bipolar,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/057 - diedlonely - bipolar.flac,cover=1 lyrics=0
+58,Killswitch Lullaby,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/058 - Flawed Mangoes - Killswitch Lullaby.flac,cover=1 lyrics=0
+59,childhood - slowded + reverbed,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/059 - daniel.mp3 - childhood - slowded + reverbed.flac,cover=1 lyrics=0
+63,Love Potions,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/063 - BJ Lips - Love Potions.flac,cover=1 lyrics=1
+60,a way out,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/060 - my head is empty - a way out.flac,cover=1 lyrics=0
+65,METAMORPHOSIS,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/065 - INTERWORLD - METAMORPHOSIS.flac,cover=1 lyrics=1
+64,Lost Soul,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/064 - NBSPLV - Lost Soul.flac,cover=1 lyrics=1
+61,Hide II (Dark Fantasy),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/061 - closemymind archive - Hide II (Dark Fantasy).flac,cover=1 lyrics=0
+62,"In Another Life, This May Have Been Different",ok,"/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/062 - Sad Face Prince - In Another Life, This May Have Been Different.flac",cover=1 lyrics=0
+66,LEGACY (slowed down),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/066 - backfromparadise - LEGACY (slowed down).flac,cover=1 lyrics=1
+69,addiction - Slowed,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/069 - LONOWN - addiction - Slowed.flac,cover=1 lyrics=1
+67,do i clench my fists?,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/067 - ridgeclub - do i clench my fists.flac,cover=1 lyrics=0
+68,Calm Night - Guitar,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/068 - Thatone - Calm Night - Guitar.flac,cover=1 lyrics=0
+70,Blind Spots,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/070 - C418 - Blind Spots.flac,cover=1 lyrics=0
+71,Space II,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/071 - Dorian Concept - Space II.flac,cover=1 lyrics=0
+74,Limerence,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/074 - Yves Tumor - Limerence.flac,cover=1 lyrics=1
+72,Poison Tree (Ambient Rework),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/072 - Eleftherios - Poison Tree (Ambient Rework).flac,cover=1 lyrics=0
+73,meaningful love - instrumental,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/073 - Silo - meaningful love - instrumental.flac,cover=1 lyrics=0
+75,Make U Whole,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/075 - Andronicus - Make U Whole.flac,cover=1 lyrics=0
+76,OXMY! - Slowed,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/076 - ONIMXRU - OXMY! - Slowed.flac,cover=1 lyrics=0
+77,i love u. - sped up + reverb,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/077 - wiv - i love u. - sped up + reverb.flac,cover=1 lyrics=0
+78,still love you,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/078 - GLM-RST - still love you.flac,cover=1 lyrics=0
+81,The Less I Know The Better,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/081 - Tame Impala - The Less I Know The Better.flac,cover=1 lyrics=1
+80,F Song,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/080 - Strawberry Guy - F Song.flac,cover=1 lyrics=1
+82,Eyes Without A Face,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/082 - Billy Idol - Eyes Without A Face.flac,cover=1 lyrics=1
+84,Flashing Lights,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/084 - Kanye West - Flashing Lights.flac,cover=1 lyrics=1
+79,Not Allowed,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/079 - Kapa Boy - Not Allowed.flac,cover=1 lyrics=0
+83,"New Person, Same Old Mistakes",ok,"/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/083 - Tame Impala - New Person, Same Old Mistakes.flac",cover=1 lyrics=1
+85,505,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/085 - Arctic Monkeys - 505.flac,cover=1 lyrics=1
+87,Lovers Rock,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/087 - TV Girl - Lovers Rock.flac,cover=1 lyrics=1
+86,Duvet,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/086 - bôa - Duvet.flac,cover=1 lyrics=1
+88,Let It Happen,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/088 - Tame Impala - Let It Happen.flac,cover=1 lyrics=1
+89,Bad Habit,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/089 - Steve Lacy - Bad Habit.flac,cover=1 lyrics=1
+90,Wait a Minute!,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/090 - WILLOW - Wait a Minute!.flac,cover=1 lyrics=1
+91,Dancin - Krono Remix,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/091 - Aaron Smith - Dancin - Krono Remix.flac,cover=1 lyrics=1
+92,Loving Machine,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/092 - TV Girl - Loving Machine.flac,cover=1 lyrics=1
+93,Eventually,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/093 - Tame Impala - Eventually.flac,cover=1 lyrics=1
+95,oh yeah?,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/095 - Steve Lacy - oh yeah.flac,cover=1 lyrics=1
+94,What Once Was,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/094 - Her's - What Once Was.flac,cover=1 lyrics=1
+96,We Are The People,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/096 - Empire Of The Sun - We Are The People.flac,cover=1 lyrics=1
+97,"Sex, Drugs, Etc.",ok,"/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/097 - Beach Weather - Sex, Drugs, Etc.flac",cover=1 lyrics=1
+99,U Weren't Here I Really Miss You - slowed,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/099 - Cult Member - U Weren't Here I Really Miss You - slowed.flac,cover=1 lyrics=1
+100,Another Love,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/100 - Tom Odell - Another Love.flac,cover=1 lyrics=1
+98,do i clench my fists? - slowed + reverb,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/098 - ridgeclub - do i clench my fists - slowed + reverb.flac,cover=1 lyrics=0
+101,Suffer With Me,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/101 - líue - Suffer With Me.flac,cover=1 lyrics=0
+102,FROM THA BACK MISS THE RAGE - INTERLUDE,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/102 - framed - FROM THA BACK MISS THE RAGE - INTERLUDE.flac,cover=1 lyrics=0
+103,Out of Time,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/103 - Harley Reid - Out of Time.flac,cover=1 lyrics=0
+106,Gimme More,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/106 - Britney Spears - Gimme More.flac,cover=1 lyrics=1
+107,My Ordinary Life,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/107 - The Living Tombstone - My Ordinary Life.flac,cover=1 lyrics=1
+104,Night,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/104 - Circles Bob - Night.flac,cover=1 lyrics=0
+109,#BrooklynBloodPop!,failed,,DownloadError: ERROR: unable to download video data: HTTP Error 403: Forbidden
+108,I WANNA BE YOUR SLAVE,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/108 - Måneskin - I WANNA BE YOUR SLAVE.flac,cover=1 lyrics=1
+110,Pumped Up Kicks,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/110 - Foster The People - Pumped Up Kicks.flac,cover=1 lyrics=1
+105,midnight sun (ramzoid x hal walker),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/105 - ZOID LAND - midnight sun (ramzoid x hal walker).flac,cover=1 lyrics=0
+111,Tell Em,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/111 - Cochise - Tell Em.flac,cover=1 lyrics=1
+112,Beggin',ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/112 - Måneskin - Beggin'.flac,cover=1 lyrics=1
+115,Leave Me Alone,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/115 - Thekidszn - Leave Me Alone.flac,cover=1 lyrics=1
+117,Into It,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/117 - Chase Atlantic - Into It.flac,cover=1 lyrics=1
+114,All the Way,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/114 - Jae Bee - All the Way.flac,cover=1 lyrics=0
+118,Swim,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/118 - Chase Atlantic - Swim.flac,cover=1 lyrics=1
+119,good 4 u,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/119 - Olivia Rodrigo - good 4 u.flac,cover=1 lyrics=1
+120,The Take (feat. Chris Brown),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/120 - Tory Lanez - The Take (feat. Chris Brown).flac,cover=1 lyrics=1
+122,Confident,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/122 - Justin Bieber - Confident.flac,cover=1 lyrics=1
+123,Dancing in My Room,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/123 - 347aidan - Dancing in My Room.flac,cover=1 lyrics=1
+121,"Oh na na, Don't do it to me...She is confident",ok,"/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/121 - FiloChill - Oh na na, Don't do it to me...She is confident.flac",cover=1 lyrics=0
+124,Are You With Me - Radio Edit,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/124 - Lost Frequencies - Are You With Me - Radio Edit.flac,cover=1 lyrics=1
+125,Time Moves Slow,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/125 - BADBADNOTGOOD - Time Moves Slow.flac,cover=1 lyrics=1
+126,Sure Thing,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/126 - Miguel - Sure Thing.flac,cover=1 lyrics=1
+127,Bad Girls,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/127 - M.I.A - Bad Girls.flac,cover=1 lyrics=1
+128,INDUSTRY BABY (feat. Jack Harlow),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/128 - Lil Nas X - INDUSTRY BABY (feat. Jack Harlow).flac,cover=1 lyrics=1
+129,Comics,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/129 - Caravan Palace - Comics.flac,cover=1 lyrics=1
+130,U Can't Touch This,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/130 - MC Hammer - U Can't Touch This.flac,cover=1 lyrics=1
+132,Stan,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/132 - Eminem - Stan.flac,cover=1 lyrics=1
+133,The Real Slim Shady,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/133 - Eminem - The Real Slim Shady.flac,cover=1 lyrics=1
+131,idfc - Acoustic Remake; Slowed,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/131 - DJ Espinos - idfc - Acoustic Remake; Slowed.flac,cover=1 lyrics=0
+134,Vibez,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/134 - ZAYN - Vibez.flac,cover=1 lyrics=1
+135,Trampoline (with ZAYN),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/135 - SHAED - Trampoline (with ZAYN).flac,cover=1 lyrics=1
+136,Watermelon Sugar,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/136 - Harry Styles - Watermelon Sugar.flac,cover=1 lyrics=1
+113,Miss The Rage (feat. Playboi Carti),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/113 - Trippie Redd - Miss The Rage (feat. Playboi Carti).flac,cover=1 lyrics=1
+139,Heat Waves,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/139 - Glass Animals - Heat Waves.flac,cover=1 lyrics=1
+138,ROXANNE,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/138 - Arizona Zervas - ROXANNE.flac,cover=1 lyrics=1
+142,Everywhereigo,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/142 - Babyxsosa - Everywhereigo.flac,cover=1 lyrics=1
+141,Get Lucky (Radio Edit) [feat. Pharrell Williams and Nile Rodgers],ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/141 - Daft Punk - Get Lucky (Radio Edit) [feat. Pharrell Williams and Nile Rodgers].flac,cover=1 lyrics=1
+137,Out Of My Mind,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/137 - Gentrammel - Out Of My Mind.flac,cover=1 lyrics=0
+140,I WANNA SEE SOME ASS (feat. jetsonmade),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/140 - Jack Harlow - I WANNA SEE SOME ASS (feat. jetsonmade).flac,cover=1 lyrics=1
+143,Somebody's Watching Me - Single Version,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/143 - Rockwell - Somebody's Watching Me - Single Version.flac,cover=1 lyrics=1
+144,STREETSX VACATION BIBLE SCHOOL,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/144 - XXKATUSJINSUX - STREETSX VACATION BIBLE SCHOOL.flac,cover=1 lyrics=1
+146,Meet Me At Our Spot,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/146 - THE ANXIETY - Meet Me At Our Spot.flac,cover=1 lyrics=1
+145,Loveeeeeee Song,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/145 - Rihanna - Loveeeeeee Song.flac,cover=1 lyrics=1
+147,telepatía,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/147 - Kali Uchis - telepatía.flac,cover=1 lyrics=1
+148,Uber EveryWhere (OG House Mix),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/148 - MadeinTYO - Uber EveryWhere (OG House Mix).flac,cover=1 lyrics=1
+149,Hell Shell,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/149 - Young Nudy - Hell Shell.flac,cover=1 lyrics=1
+151,Snake,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/151 - Lil Keed - Snake.flac,cover=1 lyrics=1
+152,5% TINT,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/152 - Travis Scott - 5% TINT.flac,cover=1 lyrics=1
+153,Pony,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/153 - Ginuwine - Pony.flac,cover=1 lyrics=1
+150,Hell Shell (Remix),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/150 - TGF P-Money - Hell Shell (Remix).flac,cover=1 lyrics=0
+157,love nwantiti (feat. Dj Yo! & AX'EL) - Remix,failed,,DownloadError: ERROR: unable to download video data: HTTP Error 403: Forbidden
+154,Promiscuous,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/154 - Nelly Furtado - Promiscuous.flac,cover=1 lyrics=1
+155,All I Need,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/155 - Lloyd - All I Need.flac,cover=1 lyrics=1
+158,Judas,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/158 - Lady Gaga - Judas.flac,cover=1 lyrics=1
+159,Birthday Sex,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/159 - Jeremih - Birthday Sex.flac,cover=1 lyrics=1
+160,I Feel Like I'm Drowning,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/160 - Two Feet - I Feel Like I'm Drowning.flac,cover=1 lyrics=1
+156,You Are My Sunshine,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/156 - Charles McDonald - You Are My Sunshine.flac,cover=1 lyrics=0
+163,Dusk Till Dawn (feat. Sia) - Radio Edit,failed,,DownloadError: ERROR: unable to download video data: HTTP Error 403: Forbidden
+161,help_urself,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/161 - Ezekiel - help_urself.flac,cover=1 lyrics=1
+162,Freaks,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/162 - Television Blonde - Freaks.flac,cover=1 lyrics=1
+164,Champagne & Sunshine,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/164 - PLVTINUM - Champagne & Sunshine.flac,cover=1 lyrics=1
+167,masquerade,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/167 - siouxxie sixxsta - masquerade.flac,cover=1 lyrics=1
+169,Somebody That I Used To Know,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/169 - Gotye - Somebody That I Used To Know.flac,cover=1 lyrics=1
+165,MULLET DADDY,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/165 - XXKATUSJINSUX - MULLET DADDY.flac,cover=1 lyrics=0
+166,Feel Like God,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/166 - gazzzy - Feel Like God.flac,cover=1 lyrics=0
+168,Tadow,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/168 - Masego - Tadow.flac,cover=1 lyrics=1
+172,Exhausted,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/172 - Lxst - Exhausted.flac,cover=1 lyrics=1
+173,#thatPOWER,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/173 - will.i.am - #thatPOWER.flac,cover=1 lyrics=1
+171,"Exhausted, Pt. 2",ok,"/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/171 - Lxst - Exhausted, Pt. 2.flac",cover=1 lyrics=0
+170,Sweaters,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/170 - R3N5 - Sweaters.flac,cover=1 lyrics=0
+174,Drunk And Nasty (feat. Sharc),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/174 - Pi’erre Bourne - Drunk And Nasty (feat. Sharc).flac,cover=1 lyrics=1
+175,Eleanor Rigby,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/175 - The Beatles - Eleanor Rigby.flac,cover=1 lyrics=1
+176,traitor,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/176 - Olivia Rodrigo - traitor.flac,cover=1 lyrics=1
+178,Take Me To Church,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/178 - Hozier - Take Me To Church.flac,cover=1 lyrics=1
+179,B.E.D.,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/179 - Jacquees - B.E.D.flac,cover=1 lyrics=1
+181,Just Dance,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/181 - Lady Gaga - Just Dance.flac,cover=1 lyrics=1
+177,Sega Skyy,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/177 - Tre Savage - Sega Skyy.flac,cover=1 lyrics=0
+182,Outside (feat. Ellie Goulding),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/182 - Calvin Harris - Outside (feat. Ellie Goulding).flac,cover=1 lyrics=1
+180,Please Destroy Me,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/180 - Cassanova - Please Destroy Me.flac,cover=1 lyrics=0
+184,Woman,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/184 - Doja Cat - Woman.flac,cover=1 lyrics=1
+185,POCKET ROCKET,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/185 - Cochise - POCKET ROCKET.flac,cover=1 lyrics=1
+186,Space Cadet (feat. Gunna),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/186 - Metro Boomin - Space Cadet (feat. Gunna).flac,cover=1 lyrics=1
+183,Mirror Masa (I Think I'm Fallin' for Ya),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/183 - Dathan - Mirror Masa (I Think I'm Fallin' for Ya).flac,cover=1 lyrics=0
+187,Let Go,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/187 - Ark Patrol - Let Go.flac,cover=1 lyrics=1
+188,Fantasy,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/188 - Bazzi - Fantasy.flac,cover=1 lyrics=1
+191,Yellow,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/191 - Coldplay - Yellow.flac,cover=1 lyrics=1
+189,"Still Don't Know My Name (From ""Euphoria: Season 1"" Soundtrack)",ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/189 - Labrinth - Still Don't Know My Name (From Euphoria Season 1 Soundtrack).flac,cover=1 lyrics=1
+190,"Genius (feat. Sia, Diplo, and Labrinth)",ok,"/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/190 - Sia - Genius (feat. Sia, Diplo, and Labrinth).flac",cover=1 lyrics=1
+192,Sky,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/192 - Playboi Carti - Sky.flac,cover=1 lyrics=1
+195,Fell In Luv (feat. Bryson Tiller),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/195 - Playboi Carti - Fell In Luv (feat. Bryson Tiller).flac,cover=1 lyrics=1
+196,BUTTERFLY EFFECT,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/196 - Travis Scott - BUTTERFLY EFFECT.flac,cover=1 lyrics=1
+193,TellmeprettyliesXSoap - full length,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/193 - FiolTune - TellmeprettyliesXSoap - full length.flac,cover=1 lyrics=0
+194,Roses - Imanbek Remix,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/194 - SAINt JHN - Roses - Imanbek Remix.flac,cover=1 lyrics=0
+197,Own Brand Freestyle,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/197 - FelixThe1st - Own Brand Freestyle.flac,cover=1 lyrics=1
+198,hot girl bummer,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/198 - blackbear - hot girl bummer.flac,cover=1 lyrics=1
+199,Cake,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/199 - Melanie Martinez - Cake.flac,cover=1 lyrics=1
+202,Super Freak,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/202 - Rick James - Super Freak.flac,cover=1 lyrics=1
+203,American Boy,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/203 - Estelle - American Boy.flac,cover=1 lyrics=1
+204,Without Me,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/204 - Halsey - Without Me.flac,cover=1 lyrics=1
+201,Thelema,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/201 - Øfdream - Thelema.flac,cover=1 lyrics=0
+200,Grilling Niggas,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/200 - cupcakKe - Grilling Niggas.flac,cover=1 lyrics=0
+205,Candy,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/205 - Doja Cat - Candy.flac,cover=1 lyrics=1
+208,This Could Be Us,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/208 - Rae Sremmurd - This Could Be Us.flac,cover=1 lyrics=1
+206,NEW MAGIC WAND,ok,"/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/206 - Tyler, The Creator - NEW MAGIC WAND.flac",cover=1 lyrics=1
+209,Let's Get Married,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/209 - Vedo - Let's Get Married.flac,cover=1 lyrics=1
+211,You Right,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/211 - Doja Cat - You Right.flac,cover=1 lyrics=1
+210,Material Girl,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/210 - Saucy Santana - Material Girl.flac,cover=1 lyrics=1
+207,La Espada,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/207 - Eternal Raijin - La Espada.flac,cover=1 lyrics=0
+212,Swang,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/212 - Rae Sremmurd - Swang.flac,cover=1 lyrics=1
+213,Frozen,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/213 - Madonna - Frozen.flac,cover=1 lyrics=1
+215,Harleys In Hawaii,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/215 - Katy Perry - Harleys In Hawaii.flac,cover=1 lyrics=1
+216,Lost in the Fire (feat. The Weeknd),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/216 - Gesaffelstein - Lost in the Fire (feat. The Weeknd).flac,cover=1 lyrics=1
+217,Falling,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/217 - Trevor Daniel - Falling.flac,cover=1 lyrics=1
+218,No Guidance (feat. Drake),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/218 - Chris Brown - No Guidance (feat. Drake).flac,cover=1 lyrics=1
+219,Love Yourself,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/219 - Justin Bieber - Love Yourself.flac,cover=1 lyrics=1
+214,CØLD,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/214 - Extro - CØLD.flac,cover=1 lyrics=0
+220,Flames (with ZAYN),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/220 - R3HAB - Flames (with ZAYN).flac,cover=1 lyrics=1
+221,Nothing Breaks Like a Heart (feat. Miley Cyrus),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/221 - Mark Ronson - Nothing Breaks Like a Heart (feat. Miley Cyrus).flac,cover=1 lyrics=1
+222,Softcore,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/222 - The Neighbourhood - Softcore.flac,cover=1 lyrics=1
+224,"Formula (From ""Euphoria: Season 1"" Soundtrack)",ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/224 - Labrinth - Formula (From Euphoria Season 1 Soundtrack).flac,cover=1 lyrics=1
+225,Knock Knock,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/225 - SoFaygo - Knock Knock.flac,cover=1 lyrics=1
+226,Need to Know,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/226 - Doja Cat - Need to Know.flac,cover=1 lyrics=1
+223,you right luxurious,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/223 - Khlaws - you right luxurious.flac,cover=1 lyrics=0
+230,Juliet,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/230 - Cavetown - Juliet.flac,cover=1 lyrics=1
+227,Slow Down,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/227 - Chase Atlantic - Slow Down.flac,cover=1 lyrics=0
+228,You Right X Luxurious,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/228 - Egg and Bacon - You Right X Luxurious.flac,cover=1 lyrics=0
+231,Why'd You Only Call Me When You're High?,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/231 - Arctic Monkeys - Why'd You Only Call Me When You're High.flac,cover=1 lyrics=1
+229,Neva 2 Much,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/229 - benz music - Neva 2 Much.flac,cover=1 lyrics=0
+232,Running Up That Hill (A Deal With God),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/232 - Kate Bush - Running Up That Hill (A Deal With God).flac,cover=1 lyrics=1
+233,Somebody's Watching Me,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/233 - Rockwell - Somebody's Watching Me.flac,cover=1 lyrics=1
+237,Replay,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/237 - Iyaz - Replay.flac,cover=1 lyrics=1
+238,Die For You,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/238 - The Weeknd - Die For You.flac,cover=1 lyrics=1
+234,Drunk Skeletons Sped Up,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/234 - Leanly - Drunk Skeletons Sped Up.flac,cover=1 lyrics=0
+235,Dr4co,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/235 - framed - Dr4co.flac,cover=1 lyrics=0
+236,Friends,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/236 - Chase Atlantic - Friends.flac,cover=1 lyrics=0
+242,Rasputin,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/242 - Boney M - Rasputin.flac,cover=1 lyrics=1
+239,Stitches,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/239 - Shawn Mendes - Stitches.flac,cover=1 lyrics=1
+241,After Dark,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/241 - Mr.Kitty - After Dark.flac,cover=1 lyrics=1
+240,In The Stars,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/240 - Benson Boone - In The Stars.flac,cover=1 lyrics=1
+243,Something In The Way,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/243 - Nirvana - Something In The Way.flac,cover=1 lyrics=1
+244,I Was Never There,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/244 - The Weeknd - I Was Never There.flac,cover=1 lyrics=1
+245,Cardigan,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/245 - Don Toliver - Cardigan.flac,cover=1 lyrics=1
+246,Sweather Weather x Another love,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/246 - jess2m - Sweather Weather x Another love.flac,cover=1 lyrics=0
+247,dive in! (sped up),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/247 - paranoias - dive in! (sped up).flac,cover=1 lyrics=0
+250,THE SCOTTS,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/250 - THE SCOTTS - THE SCOTTS.flac,cover=1 lyrics=1
+248,Neva 2 Much - Sped Up,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/248 - poised - Neva 2 Much - Sped Up.flac,cover=1 lyrics=0
+249,renegade - sped up + reverb,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/249 - pearl - renegade - sped up + reverb.flac,cover=1 lyrics=0
+251,Under The Influence,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/251 - Chris Brown - Under The Influence.flac,cover=1 lyrics=1
+252,Chicago,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/252 - Michael Jackson - Chicago.flac,cover=1 lyrics=1
+254,Luxurious - This Is How We Roll Edit featuring Slim Thug,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/254 - Gwen Stefani - Luxurious - This Is How We Roll Edit featuring Slim Thug.flac,cover=1 lyrics=1
+255,"Or Nah (feat. The Weeknd, Wiz Khalifa & DJ Mustard) - Remix",ok,"/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/255 - Ty Dolla $ign - Or Nah (feat. The Weeknd, Wiz Khalifa & DJ Mustard) - Remix.flac",cover=1 lyrics=1
+258,Flawlëss (feat. Lil Uzi Vert),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/258 - Yeat - Flawlëss (feat. Lil Uzi Vert).flac,cover=1 lyrics=1
+259,Starboy,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/259 - The Weeknd - Starboy.flac,cover=1 lyrics=1
+260,Blinding Lights,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/260 - The Weeknd - Blinding Lights.flac,cover=1 lyrics=1
+257,Mad bout that,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/257 - Yeat - Mad bout that.flac,cover=1 lyrics=0
+262,Limbo,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/262 - Freddie Dredd - Limbo.flac,cover=1 lyrics=1
+261,Call Out My Name,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/261 - The Weeknd - Call Out My Name.flac,cover=1 lyrics=1
+264,Swërved It,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/264 - Yeat - Swërved It.flac,cover=1 lyrics=1
+263,Draco,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/263 - framed - Draco.flac,cover=1 lyrics=0
+266,LoveGame,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/266 - Lady Gaga - LoveGame.flac,cover=1 lyrics=1
+267,Lean Wit Me,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/267 - Juice WRLD - Lean Wit Me.flac,cover=1 lyrics=1
+265,send 4 me,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/265 - EXTORCS - send 4 me.flac,cover=1 lyrics=0
+268,Woo,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/268 - Rihanna - Woo.flac,cover=1 lyrics=1
+269,On My Own,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/269 - Darci - On My Own.flac,cover=1 lyrics=1
+271,Where Is My Mind?,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/271 - Pixies - Where Is My Mind.flac,cover=1 lyrics=1
+272,After Hours,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/272 - The Weeknd - After Hours.flac,cover=1 lyrics=1
+270,Hardy Boys,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/270 - b6ch - Hardy Boys.flac,cover=1 lyrics=0
+274,Mary On A Cross,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/274 - Ghost - Mary On A Cross.flac,cover=1 lyrics=1
+275,novocaine,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/275 - GenriX - novocaine.flac,cover=1 lyrics=1
+273,The Lonely Tree,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/273 - The Lonely Tree - The Lonely Tree.flac,cover=1 lyrics=0
+253,Trust Issues Quick,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/253 - Six Dior - Trust Issues Quick.flac,cover=1 lyrics=0
+276,Hex,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/276 - 80purppp - Hex.flac,cover=1 lyrics=1
+279,Smells Like Teen Spirit,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/279 - Nirvana - Smells Like Teen Spirit.flac,cover=1 lyrics=1
+280,Sunday Best,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/280 - Surfaces - Sunday Best.flac,cover=1 lyrics=1
+278,Money Trees,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/278 - Kendrick Lamar - Money Trees.flac,cover=1 lyrics=1
+281,Envy Me,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/281 - Calboy - Envy Me.flac,cover=1 lyrics=1
+277,XTAYALIVE,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/277 - jnhygs - XTAYALIVE.flac,cover=1 lyrics=0
+282,HYPNOTIC DATA - Slowed & Reverbed,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/282 - ODECORE - HYPNOTIC DATA - Slowed & Reverbed.flac,cover=1 lyrics=1
+284,if u think i'm pretty,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/284 - Artemas - if u think i'm pretty.flac,cover=1 lyrics=1
+283,FUNKED UP,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/283 - xxanteria - FUNKED UP.flac,cover=1 lyrics=0
+287,Poison Tree,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/287 - Grouper - Poison Tree.flac,cover=1 lyrics=1
+285,"Sun Down, I'm Up - Sped Up & Pitched",ok,"/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/285 - Lil Yawh - Sun Down, I'm Up - Sped Up & Pitched.flac",cover=1 lyrics=0
+286,I can't do this,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/286 - K3NT4! - I can't do this.flac,cover=1 lyrics=0
+288,i was all over her,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/288 - salvia palth - i was all over her.flac,cover=1 lyrics=1
+289,Girl of My Dreams,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/289 - Guti - Girl of My Dreams.flac,cover=1 lyrics=1
+291,Little Dark Age,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/291 - MGMT - Little Dark Age.flac,cover=1 lyrics=1
+292,Notion,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/292 - The Rare Occasions - Notion.flac,cover=1 lyrics=1
+293,Jealous,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/293 - Eyedress - Jealous.flac,cover=1 lyrics=1
+290,it's easy to feel hopeful on a beautiful day like today,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/290 - waiting room in heaven - it's easy to feel hopeful on a beautiful day like today.flac,cover=1 lyrics=0
+294,Dancing in My Room,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/294 - 347aidan - Dancing in My Room.flac,cover=1 lyrics=1
+296,Sweater Weather,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/296 - The Neighbourhood - Sweater Weather.flac,cover=1 lyrics=1
+295,Space Song,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/295 - Beach House - Space Song.flac,cover=1 lyrics=1
+298,Freaks,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/298 - Surf Curse - Freaks.flac,cover=1 lyrics=1
+297,Daddy Issues,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/297 - The Neighbourhood - Daddy Issues.flac,cover=1 lyrics=1
+299,Dark Red,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/299 - Steve Lacy - Dark Red.flac,cover=1 lyrics=1
+300,Rhinestone Eyes,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/300 - Gorillaz - Rhinestone Eyes.flac,cover=1 lyrics=1
+302,moment,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/302 - Vierre Cloud - moment.flac,cover=1 lyrics=1
+301,BABYDOLL (Speed),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/301 - Ari Abdul - BABYDOLL (Speed).flac,cover=1 lyrics=1
+303,Washing Machine Heart,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/303 - Mitski - Washing Machine Heart.flac,cover=1 lyrics=1
+304,I Wanna Be Yours,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/304 - Arctic Monkeys - I Wanna Be Yours.flac,cover=1 lyrics=1
+306,Dark Beach,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/306 - Pastel Ghost - Dark Beach.flac,cover=1 lyrics=1
+305,Do I Wanna Know?,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/305 - Arctic Monkeys - Do I Wanna Know.flac,cover=1 lyrics=1
+307,Mary On A Cross,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/307 - Ghost - Mary On A Cross.flac,cover=1 lyrics=1
+309,Way down We Go,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/309 - KALEO - Way down We Go.flac,cover=1 lyrics=1
+308,"Lemonade (feat. Gunna, Don Toliver & NAV)",ok,"/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/308 - Internet Money - Lemonade (feat. Gunna, Don Toliver & NAV).flac",cover=1 lyrics=1
+311,High Enough,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/311 - K.Flay - High Enough.flac,cover=1 lyrics=1
+313,"Sex, Drugs, Etc. - Sped Up Version",ok,"/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/313 - Beach Weather - Sex, Drugs, Etc. - Sped Up Version.flac",cover=1 lyrics=1
+310,Menace,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/310 - visioner - Menace.flac,cover=1 lyrics=0
+314,Substance,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/314 - 03 Greedo - Substance.flac,cover=1 lyrics=1
+315,Loverboy,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/315 - A-Wall - Loverboy.flac,cover=1 lyrics=1
+312,Something About You,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/312 - Eyedress - Something About You.flac,cover=1 lyrics=0
+316,I Love You So,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/316 - The Walters - I Love You So.flac,cover=1 lyrics=1
+317,20 Min,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/317 - Lil Uzi Vert - 20 Min.flac,cover=1 lyrics=1
+319,"Am I Dreaming (Metro Boomin & A$AP Rocky, Roisee)",ok,"/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/319 - Metro Boomin - Am I Dreaming (Metro Boomin & A$AP Rocky, Roisee).flac",cover=1 lyrics=1
+322,Pain,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/322 - PinkPantheress - Pain.flac,cover=1 lyrics=1
+321,Homage,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/321 - Mild High Club - Homage.flac,cover=1 lyrics=1
+318,Only you my girl,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/318 - Yonusa - Only you my girl.flac,cover=1 lyrics=0
+320,Young,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/320 - Vacations - Young.flac,cover=1 lyrics=0
+323,Nightcall,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/323 - Kavinsky - Nightcall.flac,cover=1 lyrics=1
+326,Apocalypse,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/326 - Cigarettes After Sex - Apocalypse.flac,cover=1 lyrics=1
+325,Rich Nigga Shit (feat. Young Thug),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/325 - 21 Savage - Rich Nigga Shit (feat. Young Thug).flac,cover=1 lyrics=1
+327,YKWIM?,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/327 - Yot Club - YKWIM.flac,cover=1 lyrics=1
+324,QKThr,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/324 - Aphex Twin - QKThr.flac,cover=1 lyrics=0
+328,Tek It - Sped Up,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/328 - Cafuné - Tek It - Sped Up.flac,cover=1 lyrics=1
+329,Blueberry Faygo,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/329 - Lil Mosey - Blueberry Faygo.flac,cover=1 lyrics=1
+333,Oblivion,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/333 - Rufi-O - Oblivion.flac,cover=1 lyrics=1
+330,I Had a Dream That We Could Fly,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/330 - Eredaze - I Had a Dream That We Could Fly.flac,cover=1 lyrics=0
+331,Shadows in My Room,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/331 - FireWithDankTunes - Shadows in My Room.flac,cover=1 lyrics=0
+335,Wake Up,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/335 - moow - Wake Up.flac,cover=1 lyrics=1
+332,Goodnight,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/332 - Rnla - Goodnight.flac,cover=1 lyrics=0
+336,ugly,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/336 - timmies - ugly.flac,cover=1 lyrics=1
+338,Sing to You,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/338 - Monty Datta - Sing to You.flac,cover=1 lyrics=1
+339,Again,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/339 - timmies - Again.flac,cover=1 lyrics=1
+340,Tell Me Why I'm Waiting,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/340 - timmies - Tell Me Why I'm Waiting.flac,cover=1 lyrics=1
+337,Losing Interest (feat. Lane 37),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/337 - CuBox - Losing Interest (feat. Lane 37).flac,cover=1 lyrics=0
+342,I'll Keep You Safe,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/342 - sagun - I'll Keep You Safe.flac,cover=1 lyrics=1
+343,I'll Bite Your Soul,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/343 - SHRK - I'll Bite Your Soul.flac,cover=1 lyrics=1
+344,Soft Skin,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/344 - timmies - Soft Skin.flac,cover=1 lyrics=1
+345,Nobody Cares,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/345 - Kina - Nobody Cares.flac,cover=1 lyrics=1
+341,Imagination,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/341 - Shiloh Dynasty - Imagination.flac,cover=1 lyrics=0
+347,Bad Idea,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/347 - pxzvc - Bad Idea.flac,cover=1 lyrics=1
+348,Love Again,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/348 - itssvd - Love Again.flac,cover=1 lyrics=1
+349,Baby You're Worth It,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/349 - Kina - Baby You're Worth It.flac,cover=1 lyrics=1
+350,Can't Love Myself,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/350 - Monty Datta - Can't Love Myself.flac,cover=1 lyrics=1
+346,Father Forgive Me,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/346 - Unclenathannn - Father Forgive Me.flac,cover=1 lyrics=0
+351,Tongue,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/351 - Maribou State - Tongue.flac,cover=1 lyrics=1
+352,EA (feat. 21 Savage),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/352 - Young Nudy - EA (feat. 21 Savage).flac,cover=1 lyrics=1
+353,The Grinch,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/353 - Trippie Redd - The Grinch.flac,cover=1 lyrics=1
+354,Glock In My Lap,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/354 - 21 Savage - Glock In My Lap.flac,cover=1 lyrics=1
+355,Out thë way,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/355 - Yeat - Out thë way.flac,cover=1 lyrics=1
+356,Talk,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/356 - Yeat - Talk.flac,cover=1 lyrics=1
+357,Yale,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/357 - Ken Carson - Yale.flac,cover=1 lyrics=1
+358,Just Wanna Rock,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/358 - Lil Uzi Vert - Just Wanna Rock.flac,cover=1 lyrics=1
+360,Go (Xtayalive 2),ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/360 - Kanii - Go (Xtayalive 2).flac,cover=1 lyrics=1
+359,"LOCK IT UP (feat. Yeat, midwxst & Matt Ox)",ok,"/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/359 - Whethan - LOCK IT UP (feat. Yeat, midwxst & Matt Ox).flac",cover=1 lyrics=1
+361,RAPTURE - Slowed + Reverb,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/361 - INTERWORLD - RAPTURE - Slowed + Reverb.flac,cover=1 lyrics=0
+334,Cigarettes and Sex,no-match,,
+2,I'm God,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/002 - Clams Casino - I'm God.flac,cover=1 lyrics=1
+109,#BrooklynBloodPop!,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/109 - SyKo - #BrooklynBloodPop!.flac,cover=1 lyrics=1
+157,love nwantiti (feat. Dj Yo! & AX'EL) - Remix,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/157 - CKay - love nwantiti (feat. Dj Yo! & AX'EL) - Remix.flac,cover=1 lyrics=1
+163,Dusk Till Dawn (feat. Sia) - Radio Edit,ok,/home/loren/Work/spotify-syncload/spotify/downloads/My playlist #1/163 - ZAYN - Dusk Till Dawn (feat. Sia) - Radio Edit.flac,cover=1 lyrics=1
