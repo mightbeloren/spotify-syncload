@@ -5,7 +5,9 @@
 `spotify-syncload` syncs Spotify playlists to local audio. It reads each
 playlist from `playlists.json`, finds YouTube candidates with confidence
 scoring, and downloads M4A with thumbnail and lyrics into
-`spotify/downloads/<playlist name>/`. There is no cloud upload.
+`spotify/downloads/<playlist name>/` by default. `SPOTIFY_DOWNLOADS_DIR` can
+redirect downloads elsewhere (e.g. the phone's Music folder in Termux). There is
+no cloud upload.
 
 ```text
 spotify-syncload/
@@ -26,6 +28,16 @@ spotify-syncload/
 4. `--delete-files` on `playlists.py remove` deletes local state and audio.
    Use it only when explicitly requested.
 5. Never print or commit credential files. This project has none.
+
+## Environment
+
+| Variable | Purpose |
+| --- | --- |
+| `SPOTIFY_DOWNLOADS_DIR` | Download root; defaults to `spotify/downloads` in the repo. |
+| `FFMPEG_BIN` | Override ffmpeg discovery (otherwise `ffmpeg` from `PATH`). |
+
+Saved file paths are resolved against the current download folder, so moving
+the repo or download root does not lose track of audio already on disk.
 
 ## Agent entry points
 
@@ -125,6 +137,28 @@ PIP_CACHE_DIR="$PWD/.cache/pip" TMPDIR="$PWD/.cache/tmp" \
 
 A fresh clone has `playlists.json` but no audio. The first real sync downloads
 all matched tracks.
+
+## Termux (Android)
+
+The whole workflow runs on the phone. Install tools and grant storage access:
+
+```bash
+pkg update && pkg install python ffmpeg curl nodejs
+termux-setup-storage
+mkdir -p ~/storage/music/spotify-syncload
+```
+
+Clone the repo, create the venv, install the same Python packages as above, then
+add this to `~/.bashrc` so downloads land in the phone's Music folder:
+
+```bash
+export SPOTIFY_DOWNLOADS_DIR="$HOME/storage/music/spotify-syncload"
+```
+
+Run `termux-wake-lock` before a sync and `termux-wake-unlock` after. The first
+sync on a fresh clone re-downloads the archive once into that folder because the
+tracked state keeps the YouTube IDs but not the audio. Prefer M4A over FLAC on a
+phone.
 
 ## Reporting format
 

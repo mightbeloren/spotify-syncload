@@ -21,9 +21,12 @@ spotify-syncload/
 └── .venv/                      one venv for all Python work
 ```
 
-Audio lives in `spotify/downloads/<playlist name>/`. Each playlist has its own
-state folder keyed by Spotify playlist ID, so removing or renaming a playlist
-never mixes its files with another.
+Audio lives in `spotify/downloads/<playlist name>/` by default. Set
+`SPOTIFY_DOWNLOADS_DIR` to put it somewhere else (for example the phone's Music
+folder in Termux). Each playlist has its own state folder keyed by Spotify
+playlist ID, so removing or renaming a playlist never mixes its files with
+another. Saved file paths are resolved against the current download folder, so
+moving the repo or download root does not lose track of existing audio.
 
 ## One-time setup
 
@@ -121,6 +124,38 @@ Every Spotify script accepts `--playlist <name-or-id>`:
 .venv/bin/python spotify/scripts/match.py --playlist "My playlist #1" --retry-missing
 .venv/bin/python spotify/scripts/download.py --playlist "My playlist #1" --format flac --workers 4 --fragments 4
 ```
+
+## Termux (Android)
+
+Run the whole sync on the phone so downloads land directly in its Music folder.
+The code finds `ffmpeg` on `PATH` (Termux: `$PREFIX/bin/ffmpeg`); override it
+with `FFMPEG_BIN` if needed.
+
+```bash
+pkg update && pkg install python ffmpeg curl nodejs
+termux-setup-storage
+mkdir -p ~/storage/music/spotify-syncload
+
+git clone <private-repo-url> ~/spotify-syncload
+cd ~/spotify-syncload
+python -m venv .venv
+.venv/bin/pip install spotapi==1.2.8 yt-dlp==2026.11.23 \
+  yt-dlp-ejs==0.8.0 mutagen==1.48.1 requests==2.34.2 \
+  pymongo redis websockets
+
+# Add this line to ~/.bashrc so it persists:
+export SPOTIFY_DOWNLOADS_DIR="$HOME/storage/music/spotify-syncload"
+
+.venv/bin/python scripts/status.py --json
+termux-wake-lock
+.venv/bin/python scripts/sync.py --format m4a
+termux-wake-unlock
+```
+
+A fresh clone on the phone knows every saved YouTube match from the tracked
+state files, but the old absolute file paths do not exist there. The first sync
+therefore re-downloads the archive once into the phone's Music folder — no
+manual copying needed. Keep the phone plugged in; use M4A, not FLAC.
 
 ## Agent instructions
 

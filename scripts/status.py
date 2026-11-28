@@ -37,7 +37,7 @@ def _playlist_report(playlist: dict) -> dict:
     wanted = _rows(data / "wanted.csv")
     matches = _rows(data / "matches.csv")
     statuses = {row["idx"]: row for row in _rows(data / "status.csv")}
-    missing = spotify_missing(data)
+    missing = spotify_missing(data, playlist["music"])
     audio_files = (
         sum(1 for path in playlist["music"].iterdir() if path.is_file())
         if playlist["music"].exists() else 0

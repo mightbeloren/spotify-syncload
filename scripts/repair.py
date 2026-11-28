@@ -7,7 +7,14 @@ current low-confidence matches.
 from __future__ import annotations
 
 import csv
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from playlists_config import resolve_audio_path  # noqa: E402
 
 REVIEW_FIELDS = [
     "idx", "name", "artist", "yt_title", "score", "duration_diff",
@@ -15,7 +22,7 @@ REVIEW_FIELDS = [
 ]
 
 
-def spotify_missing(data: Path) -> list[int]:
+def spotify_missing(data: Path, music_dir: Path) -> list[int]:
     """Return indices of tracks that should exist on disk but do not."""
     status_path = data / "status.csv"
     matches_path = data / "matches.csv"
@@ -40,7 +47,7 @@ def spotify_missing(data: Path) -> list[int]:
         if (
             status
             and status.get("status") == "ok"
-            and Path(status.get("file", "")).exists()
+            and resolve_audio_path(status.get("file", ""), music_dir).exists()
         ):
             continue
         missing.add(int(idx))
@@ -74,7 +81,10 @@ def refresh_review(playlist: dict) -> int:
                     "score": match.get("score", ""),
                     "duration_diff": match.get("duration_diff", ""),
                     "needs_review": "True",
-                    "file": statuses.get(match.get("idx", ""), {}).get("file", ""),
+                    "file": str(resolve_audio_path(
+                        statuses.get(match.get("idx", ""), {}).get("file", ""),
+                        playlist["music"],
+                    )),
                 }
             )
 
@@ -93,7 +103,7 @@ def refresh_review(playlist: dict) -> int:
 
 def repair(playlist: dict, dry_run: bool = False) -> list[int]:
     """Report missing files for one playlist. Returns indices to re-download."""
-    indices = spotify_missing(playlist["data"])
+    indices = spotify_missing(playlist["data"], playlist["music"])
     print(
         f"[repair] {playlist['name']}: {len(indices)} track(s) missing or failed on disk",
         flush=True,

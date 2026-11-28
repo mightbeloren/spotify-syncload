@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
 import re
 import shutil
 import time
@@ -22,7 +23,9 @@ from mutagen.mp3 import MP3
 from mutagen.flac import FLAC, Picture
 
 from common import DOWNLOAD_TMP, YT_CACHE, get_playlist, sanitize
-FFMPEG = "/usr/bin/ffmpeg"
+from playlists_config import resolve_audio_path
+
+FFMPEG = os.environ.get("FFMPEG_BIN") or shutil.which("ffmpeg")
 
 
 def read_csv(path: Path) -> list[dict]:
@@ -206,7 +209,7 @@ def download_one(row: dict, opts: dict, fmt: str, music_dir: Path) -> dict:
         shutil.move(str(audio_file), str(destination))
         status.update(
             status="ok",
-            file=str(destination),
+            file=destination.name,
             error=f"cover={int(has_cover)} lyrics={int(has_lyrics)}",
         )
     except Exception as exc:
@@ -214,7 +217,9 @@ def download_one(row: dict, opts: dict, fmt: str, music_dir: Path) -> dict:
     return status
 
 
-def write_report(matches: list[dict], statuses: dict[str, dict], data: Path) -> None:
+def write_report(
+    matches: list[dict], statuses: dict[str, dict], data: Path, music_dir: Path
+) -> None:
     fields = [
         "idx", "kind", "name", "artist", "status", "yt_title", "score",
         "needs_review", "file", "cover", "lyrics", "error",
@@ -235,7 +240,7 @@ def write_report(matches: list[dict], statuses: dict[str, dict], data: Path) -> 
                 "yt_title": row.get("yt_title", ""),
                 "score": row.get("score", ""),
                 "needs_review": row.get("needs_review", ""),
-                "file": status.get("file", ""),
+                "file": str(resolve_audio_path(status.get("file", ""), music_dir)),
                 "cover": cover,
                 "lyrics": lyrics,
                 "error": "" if detail else status.get("error", ""),
@@ -291,9 +296,10 @@ def main() -> None:
         "cachedir": str(YT_CACHE),
         "socket_timeout": 30,
         "retries": 3,
-        "ffmpeg_location": FFMPEG,
         "concurrent_fragments": args.fragments,
     }
+    if FFMPEG:
+        opts["ffmpeg_location"] = FFMPEG
     if args.format == "m4a":
         opts["format"] = "bestaudio[ext=m4a]"
     elif args.format == "mp3":
@@ -324,14 +330,18 @@ def main() -> None:
                 statuses[row["idx"]] = status
             continue
         previous = statuses.get(row["idx"])
+        saved_file = (
+            resolve_audio_path(previous.get("file", ""), music_dir)
+            if previous else Path()
+        )
         if (
             previous
             and previous.get("status") == "ok"
-            and Path(previous.get("file", "")).exists()
+            and saved_file.exists()
             and not args.force
         ):
             if args.retag:
-                path = Path(previous["file"])
+                path = saved_file
                 try:
                     has_cover, has_lyrics = tag_file(path, row, path.suffix.lstrip("."))
                     print(f"[{idx:03d}] retag cover={has_cover} lyrics={has_lyrics}", flush=True)
@@ -372,7 +382,7 @@ def main() -> None:
                 mark = "ok  " if status["status"] == "ok" else "FAIL"
                 print(f"[{row['idx']:>3}] {mark} {status['error'][:90]}", flush=True)
 
-    write_report(matches, statuses, data)
+    write_report(matches, statuses, data, music_dir)
 
 
 if __name__ == "__main__":

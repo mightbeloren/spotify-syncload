@@ -95,6 +95,14 @@ Then report the changed counts.
 
 If `.venv` is missing, ask before installing. Setup is in `../../../AGENTS.md`.
 
+## Termux (Android)
+
+The full workflow runs in Termux. `SPOTIFY_DOWNLOADS_DIR` points downloads at
+the phone's Music folder (e.g. `$HOME/storage/music/spotify-syncload`); set it
+in `~/.bashrc`. ffmpeg is found on `PATH`, or override with `FFMPEG_BIN`. Run
+`termux-wake-lock` during a sync. The first sync on the phone re-downloads the
+archive once into that folder. Prefer `--format m4a` on a phone.
+
 ## Troubleshooting
 
 - `status.py` fails: recreate the venv from AGENTS.md.

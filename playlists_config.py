@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import unicodedata
 from collections import Counter
@@ -11,7 +12,14 @@ REPO = Path(__file__).resolve().parent
 CONFIG_PATH = REPO / "playlists.json"
 SPOTIFY_ROOT = REPO / "spotify"
 DATA_ROOT = SPOTIFY_ROOT / "data" / "playlists"
-DOWNLOADS_ROOT = SPOTIFY_ROOT / "downloads"
+def _downloads_root() -> Path:
+    """Allow downloads to live outside the repo (e.g. the phone's Music folder)."""
+    configured = os.environ.get("SPOTIFY_DOWNLOADS_DIR")
+    path = Path(configured).expanduser() if configured else SPOTIFY_ROOT / "downloads"
+    return path if path.is_absolute() else REPO / path
+
+
+DOWNLOADS_ROOT = _downloads_root()
 
 DEFAULT_PLAYLISTS = [
     {"name": "My playlist #1", "id": "5AsQMFMqRw5QCoRQgAEexY"},
@@ -103,3 +111,18 @@ def select_playlists(selector: str | None = None) -> list[dict]:
 def ensure_dirs(playlist: dict) -> None:
     playlist["data"].mkdir(parents=True, exist_ok=True)
     playlist["music"].mkdir(parents=True, exist_ok=True)
+
+
+def resolve_audio_path(value: str, music_dir: Path) -> Path:
+    """Resolve a saved file path after the repo or download root has moved.
+
+    Accepts new-style filenames (relative to ``music_dir``) and legacy absolute
+    paths, which are kept if they still exist.
+    """
+    if not value:
+        return Path()
+    path = Path(value).expanduser()
+    if path.is_absolute() and path.exists():
+        return path
+    candidate = music_dir / path.name
+    return candidate if candidate.exists() else path
