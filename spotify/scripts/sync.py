@@ -14,6 +14,7 @@ import sys
 from spotapi import PublicPlaylist
 
 from common import get_playlist
+from fetch import WANTED_FIELDS
 
 
 def main() -> None:
@@ -48,7 +49,7 @@ def main() -> None:
 
     old = list(csv.DictReader(wanted_path.open(encoding="utf-8")))
     known = {row["spotify_uri"] for row in old}
-    fields = list(old[0].keys())
+    fields = list(old[0].keys()) if old else WANTED_FIELDS
 
     api = PublicPlaylist(playlist["id"])
     info = api.get_playlist_info(limit=1)["data"]["playlistV2"]

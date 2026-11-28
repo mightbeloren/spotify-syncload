@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
@@ -63,9 +64,12 @@ def save_entries(entries: list[dict]) -> None:
 
 def as_playlists(entries: list[dict]) -> list[dict]:
     """Enrich registry entries with their state and download folders."""
+    counts = Counter(sanitize_name(entry["name"]) for entry in entries)
     result = []
     for entry in entries:
         name = sanitize_name(entry["name"])
+        if counts[name] > 1:
+            name = f"{name} [{entry['id'][:8]}]"
         result.append(
             {
                 "id": entry["id"],

@@ -9,6 +9,11 @@ from spotapi import PublicPlaylist
 
 from common import get_playlist
 
+WANTED_FIELDS = [
+    "idx", "kind", "name", "artist", "album", "duration_ms",
+    "spotify_uri", "cover_url", "playable",
+]
+
 
 def main() -> None:
     parser = argparse.ArgumentParser()
@@ -71,7 +76,7 @@ def main() -> None:
                 }
             )
 
-    fields = list(rows[0].keys())
+    fields = WANTED_FIELDS
     with (data / "wanted.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()

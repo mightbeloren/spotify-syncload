@@ -36,7 +36,7 @@ def _playlist_report(playlist: dict) -> dict:
     data = playlist["data"]
     wanted = _rows(data / "wanted.csv")
     matches = _rows(data / "matches.csv")
-    statuses = _rows(data / "status.csv")
+    statuses = {row["idx"]: row for row in _rows(data / "status.csv")}
     missing = spotify_missing(data)
     audio_files = (
         sum(1 for path in playlist["music"].iterdir() if path.is_file())
@@ -52,7 +52,7 @@ def _playlist_report(playlist: dict) -> dict:
         "matches": len(matches),
         "matched_with_youtube": sum(1 for row in matches if row.get("yt_id")),
         "needs_review": sum(1 for row in matches if row.get("needs_review") == "True"),
-        "status_ok": sum(1 for row in statuses if row.get("status") == "ok"),
+        "status_ok": sum(1 for row in statuses.values() if row.get("status") == "ok"),
         "missing_or_failed_on_disk": len(missing),
         "missing_indices_sample": missing[:20],
         "review_csv_exists": (data / "review.csv").exists(),
