@@ -18,6 +18,7 @@ import yt_dlp
 from mutagen.mp4 import MP4, MP4Cover
 from mutagen.id3 import APIC, ID3, TALB, TIT2, TPE1, TRCK, USLT
 from mutagen.mp3 import MP3
+from mutagen.flac import FLAC, Picture
 
 from common import DOWNLOAD_TMP, YT_CACHE, get_playlist
 FFMPEG = "/usr/bin/ffmpeg"
@@ -108,7 +109,7 @@ def tag_file(path: Path, row: dict, fmt: str) -> tuple[bool, bool]:
         if has_lyrics:
             tags["©lyr"] = lyrics
         audio.save()
-    else:
+    elif fmt == "mp3":
         audio = MP3(path, ID3=ID3)
         if audio.tags is None:
             audio.add_tags()
@@ -127,17 +128,33 @@ def tag_file(path: Path, row: dict, fmt: str) -> tuple[bool, bool]:
             tags.delall("USLT")
             tags.add(USLT(encoding=3, lang="eng", desc="", text=lyrics))
         audio.save(v2_version=3)
+    elif fmt == "flac":
+        audio = FLAC(path)
+        audio["TITLE"] = [row["name"]]
+        audio["ARTIST"] = [row["artist"]]
+        if row.get("album"):
+            audio["ALBUM"] = [row["album"]]
+        audio["TRACKNUMBER"] = [row["idx"]]
+        if has_cover:
+            picture = Picture()
+            picture.type = 3
+            picture.mime = mime
+            picture.desc = "Cover"
+            picture.data = cover
+            audio.clear_pictures()
+            audio.add_picture(picture)
+        if has_lyrics:
+            audio["LYRICS"] = lyrics
+        audio.save()
+    else:
+        # Opus/WebM from the "best" format has no reliable mutagen tag support.
+        return False, False
 
     return has_cover, has_lyrics
 
 
 def download_one(row: dict, opts: dict, fmt: str, music_dir: Path) -> dict:
     idx = int(row["idx"])
-    out_name = (
-        f"{idx:03d} - {sanitize(row['artist'].split(';')[0])} - "
-        f"{sanitize(row['name'])}.{fmt}"
-    )
-    destination = music_dir / out_name
     for stale in DOWNLOAD_TMP.glob(f"{idx}.*"):
         stale.unlink()
 
@@ -147,10 +164,27 @@ def download_one(row: dict, opts: dict, fmt: str, music_dir: Path) -> dict:
         local_opts["outtmpl"] = str(DOWNLOAD_TMP / f"{idx}.%(ext)s")
         with yt_dlp.YoutubeDL(local_opts) as ydl:
             ydl.download([f"https://www.youtube.com/watch?v={row['yt_id']}"])
-        audio_file = DOWNLOAD_TMP / f"{idx}.{fmt}"
-        if not audio_file.exists():
-            raise RuntimeError(f"yt-dlp produced no {fmt} file")
-        has_cover, has_lyrics = tag_file(audio_file, row, fmt)
+        if fmt == "best":
+            candidates = [
+                path for path in DOWNLOAD_TMP.glob(f"{idx}.*")
+                if path.is_file() and path.suffix not in {".part", ".ytdl", ".temp"}
+            ]
+            if not candidates:
+                raise RuntimeError("yt-dlp produced no audio file")
+            audio_file = candidates[0]
+            ext = audio_file.suffix.lstrip(".")
+        else:
+            audio_file = DOWNLOAD_TMP / f"{idx}.{fmt}"
+            if not audio_file.exists():
+                raise RuntimeError(f"yt-dlp produced no {fmt} file")
+            ext = fmt
+
+        out_name = (
+            f"{idx:03d} - {sanitize(row['artist'].split(';')[0])} - "
+            f"{sanitize(row['name'])}.{ext}"
+        )
+        destination = music_dir / out_name
+        has_cover, has_lyrics = tag_file(audio_file, row, ext)
         shutil.move(str(audio_file), str(destination))
         status.update(
             status="ok",
@@ -215,7 +249,10 @@ def main() -> None:
     parser.add_argument("--force", action="store_true", help="re-download even if already ok")
     parser.add_argument("--retag", action="store_true")
     parser.add_argument("--no-download", action="store_true")
-    parser.add_argument("--format", choices=["m4a", "mp3"], default="m4a")
+    parser.add_argument(
+        "--format", choices=["m4a", "mp3", "flac", "best"], default="m4a",
+        help="audio format; m4a (default), mp3 320k, flac (largest), or best source",
+    )
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--fragments", type=int, default=4)
     args = parser.parse_args()
@@ -241,11 +278,18 @@ def main() -> None:
     }
     if args.format == "m4a":
         opts["format"] = "bestaudio[ext=m4a]"
-    else:
+    elif args.format == "mp3":
         opts["format"] = "bestaudio/best"
         opts["postprocessors"] = [
             {"key": "FFmpegExtractAudio", "preferredcodec": "mp3", "preferredquality": "320"}
         ]
+    elif args.format == "flac":
+        opts["format"] = "bestaudio/best"
+        opts["postprocessors"] = [
+            {"key": "FFmpegExtractAudio", "preferredcodec": "flac"}
+        ]
+    else:
+        opts["format"] = "bestaudio/best"
 
     pending = []
     for row in matches:

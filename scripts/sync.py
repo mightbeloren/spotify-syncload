@@ -16,6 +16,10 @@ from playlists_config import ensure_dirs, select_playlists  # noqa: E402
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--playlist", help="sync only this playlist name or id")
+    parser.add_argument(
+        "--format", choices=["m4a", "mp3", "flac", "best"], default="m4a",
+        help="audio format; m4a (default), mp3 320k, flac (largest), or best source",
+    )
     parser.add_argument("--dry-run", action="store_true", help="print commands; no download")
     parser.add_argument("--no-repair", action="store_true", help="skip missing-file detection")
     args = parser.parse_args()
@@ -37,7 +41,7 @@ def main() -> None:
 
         spotify_cmd = [
             str(SPOTIFY_PYTHON), str(SPOTIFY_PROJECT / "scripts/sync.py"),
-            "--playlist", selector,
+            "--playlist", selector, "--format", args.format,
         ]
         run(spotify_cmd, cwd=SPOTIFY_PROJECT, dry_run=args.dry_run)
 
@@ -50,7 +54,7 @@ def main() -> None:
             repair_cmd = [
                 str(SPOTIFY_PYTHON), str(SPOTIFY_PROJECT / "scripts/download.py"),
                 "--playlist", selector,
-                "--format", "m4a", "--workers", "4", "--fragments", "4",
+                "--format", args.format, "--workers", "4", "--fragments", "4",
                 "--retry-failed", "--start", str(first), "--end", str(last),
             ]
             run(repair_cmd, cwd=SPOTIFY_PROJECT, dry_run=False)

@@ -19,6 +19,10 @@ from common import get_playlist
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--playlist", help="playlist name or id from playlists.json")
+    parser.add_argument(
+        "--format", choices=["m4a", "mp3", "flac", "best"], default="m4a",
+        help="audio format; m4a (default), mp3 320k, flac (largest), or best source",
+    )
     args = parser.parse_args()
 
     playlist = get_playlist(args.playlist)
@@ -36,7 +40,7 @@ def main() -> None:
         subprocess.run(
             [
                 sys.executable, str(scripts / "download.py"), *common_args,
-                "--format", "m4a", "--workers", "4", "--fragments", "4",
+                "--format", args.format, "--workers", "4", "--fragments", "4",
             ],
             check=True,
         )
@@ -112,7 +116,7 @@ def main() -> None:
     subprocess.run(
         [
             sys.executable, str(scripts / "download.py"), *common_args,
-            "--format", "m4a", "--workers", "4", "--fragments", "4",
+            "--format", args.format, "--workers", "4", "--fragments", "4",
             "--start", first, "--end", last,
         ],
         check=True,

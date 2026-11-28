@@ -44,8 +44,9 @@ cd /home/loren/Work/spotify-syncload
 .venv/bin/python spotify/scripts/match.py --playlist "My playlist #1" --retry-missing
 .venv/bin/python spotify/scripts/match.py --playlist "My playlist #1" --retry-review
 
-# Download (direct M4A, no re-encode, parallel)
+# Download (parallel). Formats: m4a (default), mp3, flac, best
 .venv/bin/python spotify/scripts/download.py --playlist "My playlist #1" --format m4a --workers 4 --fragments 4
+.venv/bin/python spotify/scripts/download.py --playlist "My playlist #1" --format flac --workers 4 --fragments 4
 .venv/bin/python spotify/scripts/download.py --playlist "My playlist #1" --format m4a --retry-failed
 .venv/bin/python spotify/scripts/download.py --playlist "My playlist #1" --force
 .venv/bin/python spotify/scripts/download.py --playlist "My playlist #1" --retag
@@ -53,7 +54,10 @@ cd /home/loren/Work/spotify-syncload
 
 ## Notes
 
-- Audio is YouTube AAC (~128 kbps) copied directly — no lossy re-encode.
+- `m4a` copies the best AAC source directly; `mp3` and `flac` transcode from
+  the best available source. `best` keeps the original stream (usually Opus
+  in `.webm`) but cannot carry embedded cover/lyrics tags.
+- FLAC maximizes file size but YouTube has no true lossless source.
 - `needs_review` is set when score < 0.70 or duration difference > 10s; those
   matches are still downloaded. Check that playlist's `review.csv`.
 - The combined `scripts/sync.py` refreshes every playlist's review file.

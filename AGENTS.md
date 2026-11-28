@@ -79,8 +79,14 @@ Variants:
 
 ```bash
 .venv/bin/python scripts/sync.py --playlist <name-or-id>
-.venv/bin/python scripts/sync.py --no-repair  # only on explicit request
+.venv/bin/python scripts/sync.py --format flac   # or mp3 / best
+.venv/bin/python scripts/sync.py --no-repair     # only on explicit request
 ```
+
+`--format` choices: `m4a` (default), `mp3` (320k), `flac` (largest files),
+`best` (original YouTube stream, no embedded tags). YouTube has no true FLAC
+source; `flac` is a transcode of the best available lossy stream. Changing
+format does not convert files already on disk.
 
 ### Playlist management
 

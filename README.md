@@ -90,6 +90,23 @@ Other variants:
 .venv/bin/python scripts/sync.py --no-repair
 ```
 
+### Audio format
+
+Pick the output format with `--format` (default `m4a`):
+
+| Value | Result |
+| --- | --- |
+| `m4a` | Best AAC source, copied without re-encode; full cover/lyrics tags |
+| `mp3` | Best source transcoded to 320 kbps MP3; full tags |
+| `flac` | Best source transcoded to FLAC — **largest files**, full tags |
+| `best` | Keep YouTube's original stream (usually Opus `.webm`), no re-encode; no tags |
+
+YouTube does not offer true FLAC sources: `flac` is a lossless container around
+the best available lossy stream. It maximizes file size, not real detail.
+
+Changing format does not re-encode existing files; delete them or use
+`download.py --force` to convert what is already on disk.
+
 Repair is on by default: tracks with a saved YouTube ID whose file is missing
 are re-downloaded. Low-confidence matches (`needs_review`) are kept and
 downloaded; `review.csv` is refreshed after each sync.
@@ -102,7 +119,7 @@ Every Spotify script accepts `--playlist <name-or-id>`:
 .venv/bin/python spotify/scripts/sync.py --playlist "My playlist #1"
 .venv/bin/python spotify/scripts/fetch.py --playlist "My playlist #1"
 .venv/bin/python spotify/scripts/match.py --playlist "My playlist #1" --retry-missing
-.venv/bin/python spotify/scripts/download.py --playlist "My playlist #1" --format m4a --workers 4 --fragments 4
+.venv/bin/python spotify/scripts/download.py --playlist "My playlist #1" --format flac --workers 4 --fragments 4
 ```
 
 ## Agent instructions

@@ -50,13 +50,17 @@ No download. Report the commands and counts.
 ### Full sync / repair / download
 
 ```bash
-.venv/bin/python scripts/sync.py                    # all playlists
-.venv/bin/python scripts/sync.py --playlist <name>  # one playlist
+.venv/bin/python scripts/sync.py                     # all playlists
+.venv/bin/python scripts/sync.py --playlist <name>   # one playlist
+.venv/bin/python scripts/sync.py --format flac      # largest files
 ```
 
 Per playlist it repairs missing files via saved YouTube IDs, fetches new items,
 matches them, downloads into `spotify/downloads/<playlist name>/`, and refreshes
 `review.csv`. Low-confidence matches are kept, not discarded.
+
+Formats: `m4a` (default), `mp3` (320k), `flac` (largest), `best` (original
+stream, no embedded tags). FLAC is a transcode of YouTube's best lossy stream.
 
 ### Playlist management
 
