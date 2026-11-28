@@ -7,7 +7,7 @@ import time
 
 import yt_dlp
 
-from common import DATA, YT_CACHE, norm, similarity
+from common import YT_CACHE, get_playlist, norm, similarity
 
 BAD_MARKERS = (
     "slowed",
@@ -61,15 +61,17 @@ def score_candidate(name: str, artist: str, duration_s: float, candidate: dict) 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--playlist", help="playlist name or id from playlists.json")
     parser.add_argument("--start", type=int, default=1)
     parser.add_argument("--end", type=int, default=10_000)
     parser.add_argument("--retry-review", action="store_true")
     parser.add_argument("--retry-missing", action="store_true")
     args = parser.parse_args()
 
-    wanted = list(csv.DictReader((DATA / "wanted.csv").open(encoding="utf-8")))
+    data = get_playlist(args.playlist)["data"]
+    wanted = list(csv.DictReader((data / "wanted.csv").open(encoding="utf-8")))
     existing: dict[str, dict] = {}
-    match_path = DATA / "matches.csv"
+    match_path = data / "matches.csv"
     if match_path.exists():
         for row in csv.DictReader(match_path.open(encoding="utf-8")):
             retry = (args.retry_review and row.get("needs_review") == "True") or (

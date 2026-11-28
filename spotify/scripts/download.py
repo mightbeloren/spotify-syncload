@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import json
 import shutil
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -20,9 +19,7 @@ from mutagen.mp4 import MP4, MP4Cover
 from mutagen.id3 import APIC, ID3, TALB, TIT2, TPE1, TRCK, USLT
 from mutagen.mp3 import MP3
 
-from common import DATA, DOWNLOAD_TMP, MUSIC, YT_CACHE, sanitize
-
-STATUS_PATH = DATA / "status.csv"
+from common import DOWNLOAD_TMP, YT_CACHE, get_playlist
 FFMPEG = "/usr/bin/ffmpeg"
 
 
@@ -33,9 +30,10 @@ def read_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(handle))
 
 
-def append_status(row: dict) -> None:
-    exists = STATUS_PATH.exists()
-    with STATUS_PATH.open("a", newline="", encoding="utf-8") as handle:
+def append_status(row: dict, data: Path) -> None:
+    path = data / "status.csv"
+    exists = path.exists()
+    with path.open("a", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=["idx", "name", "status", "file", "error"])
         if not exists:
             writer.writeheader()
@@ -164,7 +162,7 @@ def download_one(row: dict, opts: dict, fmt: str, music_dir: Path) -> dict:
     return status
 
 
-def write_report(matches: list[dict], statuses: dict[str, dict]) -> None:
+def write_report(matches: list[dict], statuses: dict[str, dict], data: Path) -> None:
     fields = [
         "idx", "kind", "name", "artist", "status", "yt_title", "score",
         "needs_review", "file", "cover", "lyrics", "error",
@@ -191,7 +189,7 @@ def write_report(matches: list[dict], statuses: dict[str, dict]) -> None:
                 "error": "" if detail else status.get("error", ""),
             }
         )
-    path = DATA / "report.csv"
+    path = data / "report.csv"
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
@@ -210,6 +208,7 @@ def write_report(matches: list[dict], statuses: dict[str, dict]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--playlist", help="playlist name or id from playlists.json")
     parser.add_argument("--start", type=int, default=1)
     parser.add_argument("--end", type=int, default=10_000)
     parser.add_argument("--retry-failed", action="store_true")
@@ -221,12 +220,13 @@ def main() -> None:
     parser.add_argument("--fragments", type=int, default=4)
     args = parser.parse_args()
 
-    meta = json.loads((DATA / "playlist_meta.json").read_text(encoding="utf-8"))
-    music_dir = MUSIC / sanitize(meta["name"])
+    playlist = get_playlist(args.playlist)
+    data = playlist["data"]
+    music_dir = playlist["music"]
     music_dir.mkdir(parents=True, exist_ok=True)
 
-    matches = read_csv(DATA / "matches.csv")
-    statuses = {s["idx"]: s for s in read_csv(STATUS_PATH)}
+    matches = read_csv(data / "matches.csv")
+    statuses = {s["idx"]: s for s in read_csv(data / "status.csv")}
 
     opts = {
         "quiet": True,
@@ -258,7 +258,7 @@ def main() -> None:
                     "idx": row["idx"], "name": row["name"],
                     "status": "skipped-unavailable", "file": "", "error": "",
                 }
-                append_status(status)
+                append_status(status, data)
                 statuses[row["idx"]] = status
             continue
         previous = statuses.get(row["idx"])
@@ -283,7 +283,7 @@ def main() -> None:
                 "idx": row["idx"], "name": row["name"],
                 "status": "no-match", "file": "", "error": "",
             }
-            append_status(status)
+            append_status(status, data)
             statuses[row["idx"]] = status
             continue
         if not args.no_download:
@@ -305,12 +305,12 @@ def main() -> None:
                         "idx": row["idx"], "name": row["name"], "status": "failed",
                         "file": "", "error": f"{type(exc).__name__}: {exc}",
                     }
-                append_status(status)
+                append_status(status, data)
                 statuses[row["idx"]] = status
                 mark = "ok  " if status["status"] == "ok" else "FAIL"
                 print(f"[{row['idx']:>3}] {mark} {status['error'][:90]}", flush=True)
 
-    write_report(matches, statuses)
+    write_report(matches, statuses, data)
 
 
 if __name__ == "__main__":

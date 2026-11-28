@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only status report for the cloud-sync project.
+"""Read-only status report for spotify-syncload.
 
 Agent-friendly: `--json` prints one JSON object to stdout, exits 0 on success
 and 1 with the error on stderr. Never starts a sync or download.
@@ -7,6 +7,7 @@ and 1 with the error on stderr. Never starts a sync or download.
 Usage:
     .venv/bin/python scripts/status.py
     .venv/bin/python scripts/status.py --json
+    .venv/bin/python scripts/status.py --json --playlist <name-or-id>
 """
 from __future__ import annotations
 
@@ -16,10 +17,12 @@ import json
 import sys
 from pathlib import Path
 
-from common import MUSIC_LINKS, SPOTIFY_PROJECT
+from common import ROOT
 from repair import spotify_missing
 
-SPOTIFY_DATA = SPOTIFY_PROJECT / "data"
+sys.path.insert(0, str(ROOT))
+
+from playlists_config import select_playlists  # noqa: E402
 
 
 def _rows(path: Path) -> list[dict]:
@@ -29,27 +32,22 @@ def _rows(path: Path) -> list[dict]:
         return list(csv.DictReader(handle))
 
 
-def _layout() -> list[dict]:
-    result = []
-    for link, target in MUSIC_LINKS.items():
-        result.append(
-            {
-                "link": str(link),
-                "target": str(target),
-                "is_symlink": link.is_symlink(),
-                "resolves_to": str(link.resolve()) if link.exists() else None,
-                "file_count": sum(1 for f in link.iterdir() if f.is_file()) if link.exists() else 0,
-            }
-        )
-    return result
-
-
-def _spotify() -> dict:
-    wanted = _rows(SPOTIFY_DATA / "wanted.csv")
-    matches = _rows(SPOTIFY_DATA / "matches.csv")
-    statuses = _rows(SPOTIFY_DATA / "status.csv")
-    missing = spotify_missing()
+def _playlist_report(playlist: dict) -> dict:
+    data = playlist["data"]
+    wanted = _rows(data / "wanted.csv")
+    matches = _rows(data / "matches.csv")
+    statuses = _rows(data / "status.csv")
+    missing = spotify_missing(data)
+    audio_files = (
+        sum(1 for path in playlist["music"].iterdir() if path.is_file())
+        if playlist["music"].exists() else 0
+    )
     return {
+        "name": playlist["name"],
+        "id": playlist["id"],
+        "data": str(data),
+        "download_dir": str(playlist["music"]),
+        "audio_files": audio_files,
         "wanted_items": len(wanted),
         "matches": len(matches),
         "matched_with_youtube": sum(1 for row in matches if row.get("yt_id")),
@@ -57,7 +55,7 @@ def _spotify() -> dict:
         "status_ok": sum(1 for row in statuses if row.get("status") == "ok"),
         "missing_or_failed_on_disk": len(missing),
         "missing_indices_sample": missing[:20],
-        "review_csv_exists": (SPOTIFY_DATA / "review.csv").exists(),
+        "review_csv_exists": (data / "review.csv").exists(),
     }
 
 
@@ -75,12 +73,17 @@ def _running_downloads() -> list[str]:
     return found
 
 
-def build_report() -> dict:
+def build_report(selector: str | None = None) -> dict:
+    reports = [_playlist_report(p) for p in select_playlists(selector)]
     return {
-        "project": str(Path(__file__).resolve().parents[1]),
+        "project": str(ROOT),
         "python": sys.executable,
-        "layout": _layout(),
-        "spotify": _spotify(),
+        "playlists": reports,
+        "totals": {
+            "playlists": len(reports),
+            "audio_files": sum(r["audio_files"] for r in reports),
+            "wanted_items": sum(r["wanted_items"] for r in reports),
+        },
         "download_running": _running_downloads(),
     }
 
@@ -88,10 +91,11 @@ def build_report() -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="print JSON instead of text")
+    parser.add_argument("--playlist", help="report only this playlist name or id")
     args = parser.parse_args()
 
     try:
-        report = build_report()
+        report = build_report(args.playlist)
     except Exception as exc:
         print(f"status failed: {type(exc).__name__}: {exc}", file=sys.stderr)
         sys.exit(1)
@@ -100,9 +104,16 @@ def main() -> None:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
         print(f"project: {report['project']}")
-        for item in report["layout"]:
-            print(f"layout: {item['link']} -> {item['target']} ({item['file_count']} files)")
-        print(f"spotify: {report['spotify']}")
+        for playlist in report["playlists"]:
+            print(f"\n{playlist['name']} [{playlist['id']}]")
+            print(f"  wanted: {playlist['wanted_items']}")
+            print(f"  matched: {playlist['matched_with_youtube']}")
+            print(f"  status ok: {playlist['status_ok']}")
+            print(f"  audio files: {playlist['audio_files']}")
+            print(f"  missing: {playlist['missing_or_failed_on_disk']}")
+            print(f"  needs review: {playlist['needs_review']}")
+            print(f"  download dir: {playlist['download_dir']}")
+        print(f"\ntotals: {report['totals']}")
         print(f"download_running: {report['download_running']}")
 
 

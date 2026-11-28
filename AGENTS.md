@@ -1,43 +1,45 @@
-# AGENTS.md — cloud-sync
+# AGENTS.md — spotify-syncload
 
 ## What this project is
 
-`cloud-sync` is the single repository for the Spotify playlist archive. It reads
-the playlist, finds YouTube candidates with confidence scoring, and downloads
-audio locally with embedded thumbnail and lyrics. It does not upload anywhere.
+`spotify-syncload` syncs Spotify playlists to local audio. It reads each
+playlist from `playlists.json`, finds YouTube candidates with confidence
+scoring, and downloads M4A with thumbnail and lyrics into
+`spotify/downloads/<playlist name>/`. There is no cloud upload.
 
 ```text
-cloud-sync/
+spotify-syncload/
+├── playlists.json
 ├── scripts/
-├── spotify/{scripts,data,music}
-├── Music/
-│   └── Spotify/My Playlist #1  -> spotify/music/My playlist #1
+├── spotify/{scripts,data/playlists/<id>,downloads/<name>}
 ├── .venv/
 └── .cache/
 ```
 
 ## Golden rules
 
-1. A status request is **read-only**. Do not start a download unless the user
+1. A status request is **read-only**. Do not start a sync unless the user
    explicitly asks to sync/run/repair/download.
-2. Do not use `--no-repair` unless the user asks for that specific behavior.
+2. Do not use `--no-repair` unless the user asks for it.
 3. Low-confidence Spotify matches are intentionally kept and downloaded. Do not
    discard them or re-match unless asked.
-4. Never print or commit credential files. There are no upload credentials in
-   this project.
+4. `--delete-files` on `playlists.py remove` deletes local state and audio.
+   Use it only when explicitly requested.
+5. Never print or commit credential files. This project has none.
 
 ## Agent entry points
 
-Commands assume the current directory is the project root:
+Commands assume the project root:
 
 ```bash
-cd /home/loren/Work/cloud-sync
+cd /home/loren/Work/spotify-syncload
 ```
 
 ### Status (safe, run first)
 
 ```bash
 .venv/bin/python scripts/status.py --json
+.venv/bin/python scripts/status.py --json --playlist <name-or-id>
 ```
 
 Key fields:
@@ -45,53 +47,69 @@ Key fields:
 | Field | Meaning |
 | --- | --- |
 | `download_running` | If non-empty, do not sync. |
-| `spotify.wanted_items` / `spotify.status_ok` | Playlist size vs downloaded count. |
-| `spotify.missing_or_failed_on_disk` | Tracks sync will re-download. |
-| `spotify.needs_review` | Low-confidence matches; see `spotify/data/review.csv`. |
+| `playlists[].wanted_items` / `status_ok` | Playlist size vs downloaded count. |
+| `playlists[].audio_files` | Files in that playlist's download folder. |
+| `playlists[].missing_or_failed_on_disk` | Tracks repair will re-download. |
+| `playlists[].needs_review` | Low-confidence matches; see that playlist's `review.csv`. |
+| `totals` | Counts across all playlists. |
 
 ### Preview
 
 ```bash
 .venv/bin/python scripts/sync.py --dry-run
+.venv/bin/python scripts/sync.py --dry-run --playlist <name-or-id>
 ```
 
-Prints commands and counts. No download.
+No download. Report the commands and counts.
 
-### Full sync (repair + download)
+### Full sync (all playlists)
 
 ```bash
 .venv/bin/python scripts/sync.py
 ```
 
-It:
+Per playlist it:
 
-1. Re-downloads Spotify tracks missing on disk via saved YouTube IDs.
-2. Refreshes `spotify/data/review.csv`.
-3. Runs the Spotify playlist sync with the existing scoring/confidence check.
+1. Re-downloads missing files via saved YouTube IDs.
+2. Fetches new playlist items and matches them.
+3. Downloads into `spotify/downloads/<playlist name>/`.
+4. Refreshes that playlist's `review.csv`.
 
-### Variants
+Variants:
 
 ```bash
+.venv/bin/python scripts/sync.py --playlist <name-or-id>
 .venv/bin/python scripts/sync.py --no-repair  # only on explicit request
 ```
 
-### Direct sub-project commands
+### Playlist management
 
 ```bash
-.venv/bin/python spotify/scripts/sync.py
-.venv/bin/python spotify/scripts/match.py --retry-review
-.venv/bin/python spotify/scripts/match.py --retry-missing
-.venv/bin/python spotify/scripts/download.py --format m4a --workers 4 --fragments 4
+.venv/bin/python scripts/playlists.py list
+.venv/bin/python scripts/playlists.py add <spotify-url-or-id> [name]
+.venv/bin/python scripts/playlists.py remove <name-or-id> [--delete-files]
+```
+
+`remove` only edits `playlists.json` unless `--delete-files` is given.
+
+### Direct sub-project commands
+
+Each accepts `--playlist <name-or-id>`:
+
+```bash
+.venv/bin/python spotify/scripts/sync.py --playlist <name>
+.venv/bin/python spotify/scripts/fetch.py --playlist <name>
+.venv/bin/python spotify/scripts/match.py --playlist <name> --retry-review
+.venv/bin/python spotify/scripts/match.py --playlist <name> --retry-missing
+.venv/bin/python spotify/scripts/download.py --playlist <name> --format m4a --workers 4 --fragments 4
 ```
 
 ## Fresh clone setup
 
 System tools: `curl` and `ffmpeg`.
 
-One venv for everything:
-
 ```bash
-cd ~/Work/cloud-sync
+cd ~/Work/spotify-syncload
 python3 -m venv .venv
 PIP_CACHE_DIR="$PWD/.cache/pip" TMPDIR="$PWD/.cache/tmp" \
   .venv/bin/python -m pip install \
@@ -99,13 +117,13 @@ PIP_CACHE_DIR="$PWD/.cache/pip" TMPDIR="$PWD/.cache/tmp" \
     mutagen==1.48.1 requests==2.34.2 pymongo redis websockets
 ```
 
-A fresh clone has no audio or Spotify state CSVs. The first real sync
-re-downloads everything.
+A fresh clone has `playlists.json` but no audio. The first real sync downloads
+all matched tracks.
 
 ## Reporting format
 
 ```text
-Spotify: 357/357 files, 0 missing, 34 low-confidence matches
+Spotify: <audio>/<wanted> files per playlist, N missing, N low-confidence matches
 Action taken: none / dry-run / full sync
 ```
 
@@ -114,10 +132,11 @@ If `download_running` is non-empty, say so first.
 ## Related files
 
 - `README.md` — human-facing commands and behavior.
+- `playlists_config.py` — registry parsing and per-playlist paths.
 - `scripts/status.py` — read-only report with `--json`.
-- `scripts/sync.py` — the workflow entry point.
+- `scripts/sync.py` — the combined workflow entry point.
+- `scripts/playlists.py` — add/remove/list playlists.
 - `scripts/repair.py` — missing-file detection and review refresh.
-- `scripts/common.py` — paths, internal symlink, subprocess helper.
-- `spotify/README.md` — sub-project details.
+- `spotify/README.md` — downloader details.
 - `.opencode/skills/cloud-sync/SKILL.md` — OpenCode skill.
 - `/home/loren/Work/opencode.json` — registers the skill under `~/Work`.

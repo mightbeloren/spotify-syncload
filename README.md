@@ -1,36 +1,34 @@
-# Cloud sync — Spotify playlist archive
+# spotify-syncload
 
-One repository holds the Spotify playlist archive and its downloader. The
-playlist is read from Spotify, candidates are found on YouTube with confidence
-scoring, and audio is downloaded locally with embedded thumbnail and lyrics.
+Sync Spotify playlists, find matching audio on YouTube, and download it locally
+with embedded thumbnail and lyrics. No cloud upload.
 
 ## Layout
 
 ```text
-cloud-sync/
-├── scripts/                  sync, status, repair helpers
+spotify-syncload/
+├── playlists.json              registry of playlists to sync
+├── scripts/                    sync, status, repair, playlist CLI
 │   ├── sync.py
 │   ├── status.py
+│   ├── playlists.py
 │   ├── repair.py
 │   └── common.py
-├── spotify/                  Spotify archive and downloader
+├── spotify/                    downloader and per-playlist state
 │   ├── scripts/
-│   ├── data/
-│   └── music/My playlist #1/
-├── Music/
-│   └── Spotify/My Playlist #1  -> spotify/music/My playlist #1
-└── .venv/                    one venv for all Python work
+│   ├── data/playlists/<id>/    wanted/matches/status/report/review CSVs
+│   └── downloads/<name>/       finished audio for that playlist
+└── .venv/                      one venv for all Python work
 ```
 
-The `Music/...` entry is a symlink created by `scripts/common.py`; audio is not
-duplicated.
+Audio lives in `spotify/downloads/<playlist name>/`. Each playlist has its own
+state folder keyed by Spotify playlist ID, so removing or renaming a playlist
+never mixes its files with another.
 
 ## One-time setup
 
-A project-local venv is already present. To recreate it:
-
 ```bash
-cd /home/loren/Work/cloud-sync
+cd /home/loren/Work/spotify-syncload
 python3 -m venv .venv
 PIP_CACHE_DIR="$PWD/.cache/pip" TMPDIR="$PWD/.cache/tmp" \
   .venv/bin/python -m pip install \
@@ -42,57 +40,73 @@ PIP_CACHE_DIR="$PWD/.cache/pip" TMPDIR="$PWD/.cache/tmp" \
     pymongo redis websockets
 ```
 
-System tools still needed: `curl` and `ffmpeg` (`yt-dlp` lives in the venv).
+System tools: `curl` and `ffmpeg`.
+
+## Manage playlists
+
+```bash
+.venv/bin/python scripts/playlists.py list
+.venv/bin/python scripts/playlists.py add <spotify-url-or-id> [name]
+.venv/bin/python scripts/playlists.py remove <name-or-id>
+.venv/bin/python scripts/playlists.py remove <name-or-id> --delete-files
+```
+
+`add` fetches the playlist name from Spotify if you don't supply one. `remove`
+only edits `playlists.json` by default; add `--delete-files` to also delete that
+playlist's state folder and downloaded audio.
 
 ## Status
 
 Safe, read-only status check:
 
 ```bash
-cd /home/loren/Work/cloud-sync
 .venv/bin/python scripts/status.py --json
+.venv/bin/python scripts/status.py --json --playlist "My playlist #1"
 ```
 
 If `download_running` is non-empty, wait — do not start a sync.
 
-## Usage
+## Sync
 
-Check the playlist against files on disk, repair what is missing, and download:
+Sync every configured playlist, one at a time:
 
 ```bash
-cd /home/loren/Work/cloud-sync
+cd /home/loren/Work/spotify-syncload
 .venv/bin/python scripts/sync.py
 ```
 
-Common variants:
+Sync just one playlist:
 
 ```bash
-.venv/bin/python scripts/sync.py --dry-run     # print what would happen
-.venv/bin/python scripts/sync.py --no-repair   # skip missing-file detection
+.venv/bin/python scripts/sync.py --playlist "My playlist #1"
+# or by id
+.venv/bin/python scripts/sync.py --playlist 5AsQMFMqRw5QCoRQgAEexY
 ```
 
-Manual Spotify-only commands:
+Other variants:
 
 ```bash
-.venv/bin/python spotify/scripts/sync.py
-.venv/bin/python spotify/scripts/match.py --retry-review
-.venv/bin/python spotify/scripts/match.py --retry-missing
-.venv/bin/python spotify/scripts/download.py --format m4a --workers 4 --fragments 4
+.venv/bin/python scripts/sync.py --dry-run
+.venv/bin/python scripts/sync.py --no-repair
 ```
 
-## Repair and review
+Repair is on by default: tracks with a saved YouTube ID whose file is missing
+are re-downloaded. Low-confidence matches (`needs_review`) are kept and
+downloaded; `review.csv` is refreshed after each sync.
 
-Repair is on by default:
+## Manual commands (one playlist)
 
-- `status.csv` + `matches.csv` identify real tracks whose recorded file is
-  missing or failed; those are re-downloaded with the saved YouTube ID.
-- Low-confidence matches are kept and downloaded. `needs_review` is set when
-  score < 0.70 or duration difference > 10s, and `spotify/data/review.csv` is
-  regenerated every run.
+Every Spotify script accepts `--playlist <name-or-id>`:
+
+```bash
+.venv/bin/python spotify/scripts/sync.py --playlist "My playlist #1"
+.venv/bin/python spotify/scripts/fetch.py --playlist "My playlist #1"
+.venv/bin/python spotify/scripts/match.py --playlist "My playlist #1" --retry-missing
+.venv/bin/python spotify/scripts/download.py --playlist "My playlist #1" --format m4a --workers 4 --fragments 4
+```
 
 ## Agent instructions
 
-- `AGENTS.md` — full rules and command explanations for any agent
-- `.opencode/skills/cloud-sync/SKILL.md` — OpenCode skill for sync/status work
-- `/home/loren/Work/opencode.json` — registers the skill for sessions started
-  anywhere under `~/Work`
+- `AGENTS.md` — rules and command explanations for agents
+- `.opencode/skills/cloud-sync/SKILL.md` — OpenCode skill
+- `/home/loren/Work/opencode.json` — registers the skill under `~/Work`

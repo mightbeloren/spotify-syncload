@@ -1,42 +1,41 @@
 ---
 name: Cloud Sync
-description: Run or report the Spotify playlist sync for the cloud-sync repo.
+description: Run or report Spotify playlist syncs for the spotify-syncload repo.
 ---
 
-# Cloud Sync
+# Spotify Syncload
 
-Use this when the user asks to sync, repair, download, or check the status of
-the Spotify playlist archive.
+Use this when the user asks to sync, repair, download, manage playlists, or
+check the status of the Spotify archive.
 
-Project root: `/home/loren/Work/cloud-sync`. Run all commands there. Read
+Project root: `/home/loren/Work/spotify-syncload`. Run all commands there. Read
 `../../../AGENTS.md` first for the full rules.
 
 ## Non-negotiable rules
 
 - A status request is read-only: no downloads.
 - Do not use `--no-repair` unless explicitly requested.
-- Never print or commit credential files.
+- `--delete-files` on `playlists.py remove` deletes local audio/state; use it
+  only on explicit request.
 
 ## Step 1 — always check status first
 
 ```bash
-cd /home/loren/Work/cloud-sync
+cd /home/loren/Work/spotify-syncload
 .venv/bin/python scripts/status.py --json
 ```
 
-This is read-only. If `download_running` is non-empty, report progress and
-**stop**. Do not sync.
+Optional: add `--playlist <name-or-id>` for one playlist. If `download_running`
+is non-empty, report progress and **stop**. Do not sync.
 
 ## Step 2 — choose the action
 
 ### Status only
 
-Summarize without mutating anything:
-
-- Spotify files vs playlist size and `missing_or_failed_on_disk`
+Summarize per playlist: wanted vs audio files, missing, low-confidence matches.
 
 ```text
-Spotify: 357/357 files, 0 missing, 34 low-confidence matches
+Spotify: <audio>/<wanted> files, 0 missing, 34 low-confidence matches
 Action taken: none
 ```
 
@@ -51,43 +50,49 @@ No download. Report the commands and counts.
 ### Full sync / repair / download
 
 ```bash
-.venv/bin/python scripts/sync.py
+.venv/bin/python scripts/sync.py                    # all playlists
+.venv/bin/python scripts/sync.py --playlist <name>  # one playlist
 ```
 
-It performs, in order:
+Per playlist it repairs missing files via saved YouTube IDs, fetches new items,
+matches them, downloads into `spotify/downloads/<playlist name>/`, and refreshes
+`review.csv`. Low-confidence matches are kept, not discarded.
 
-1. Spotify missing-file repair using saved YouTube IDs
-2. `spotify/data/review.csv` refresh
-3. Spotify playlist sync with the existing scoring/confidence check
+### Playlist management
 
-Low-confidence Spotify matches are kept, not discarded.
+```bash
+.venv/bin/python scripts/playlists.py list
+.venv/bin/python scripts/playlists.py add <spotify-url-or-id> [name]
+.venv/bin/python scripts/playlists.py remove <name-or-id>
+```
+
+`remove` only edits `playlists.json` unless `--delete-files` is given.
 
 ### Direct sub-project commands
 
+Each accepts `--playlist <name-or-id>`:
+
 ```bash
-.venv/bin/python spotify/scripts/sync.py
-.venv/bin/python spotify/scripts/match.py --retry-review
-.venv/bin/python spotify/scripts/match.py --retry-missing
-.venv/bin/python spotify/scripts/download.py --format m4a --workers 4 --fragments 4
+.venv/bin/python spotify/scripts/sync.py --playlist <name>
+.venv/bin/python spotify/scripts/fetch.py --playlist <name>
+.venv/bin/python spotify/scripts/match.py --playlist <name> --retry-missing
+.venv/bin/python spotify/scripts/download.py --playlist <name> --format m4a --workers 4 --fragments 4
 ```
 
 ## Step 3 — verify after mutating commands
-
-Re-run:
 
 ```bash
 .venv/bin/python scripts/status.py --json
 ```
 
-Then report changed counts and download result lines.
+Then report the changed counts.
 
 ## Fresh clone setup
 
 If `.venv` is missing, ask before installing. Setup is in `../../../AGENTS.md`.
-A fresh clone has no audio or Spotify state CSVs, so the first real sync
-re-downloads everything.
 
 ## Troubleshooting
 
 - `status.py` fails: recreate the venv from AGENTS.md.
-- Low-confidence Spotify matches: see `spotify/data/review.csv`.
+- Low-confidence matches: see that playlist's `review.csv` in
+  `spotify/data/playlists/<id>/`.

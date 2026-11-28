@@ -6,12 +6,13 @@ __pycache__/
 *.py[cod]
 
 # Downloaded audio (large, regenerable)
+downloads/
 music/
 
 # Logs and raw API dumps
 logs/
 *.log
-data/playlist.json
+data/playlists/*/playlist.json
 
 # OS cruft
 .DS_Store

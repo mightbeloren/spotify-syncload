@@ -1,51 +1,58 @@
-"""Fetch the public playlist metadata into data/wanted.csv (no auth needed)."""
+"""Fetch a playlist into its own data folder (no Spotify auth needed)."""
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 
 from spotapi import PublicPlaylist
 
-from common import DATA, PLAYLIST_ID, PLAYLIST_URL
+from common import get_playlist
 
 
 def main() -> None:
-    api = PublicPlaylist(PLAYLIST_ID)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--playlist", help="playlist name or id from playlists.json")
+    args = parser.parse_args()
+
+    playlist = get_playlist(args.playlist)
+    data = playlist["data"]
+    api = PublicPlaylist(playlist["id"])
     info = api.get_playlist_info(limit=1)["data"]["playlistV2"]
     meta = {
-        "id": PLAYLIST_ID,
-        "url": PLAYLIST_URL,
-        "name": info.get("name", "Spotify playlist"),
+        "id": playlist["id"],
+        "url": playlist["url"],
+        "name": info.get("name", playlist["name"]),
         "description": info.get("description", ""),
     }
-    (DATA / "playlist_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    (data / "playlist_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
     chunks = list(api.paginate_playlist())
-    (DATA / "playlist.json").write_text(json.dumps(chunks, indent=2), encoding="utf-8")
+    (data / "playlist.json").write_text(json.dumps(chunks, indent=2), encoding="utf-8")
 
     rows = []
     for chunk in chunks:
         for item in chunk.get("items", []):
-            data = (item.get("itemV2") or {}).get("data") or {}
-            kind = (data.get("__typename") or "unknown").lower()
-            name = data.get("name") or ""
+            data_item = (item.get("itemV2") or {}).get("data") or {}
+            kind = (data_item.get("__typename") or "unknown").lower()
+            name = data_item.get("name") or ""
             artists = [
                 a.get("profile", {}).get("name", "")
-                for a in (data.get("artists") or {}).get("items", [])
+                for a in (data_item.get("artists") or {}).get("items", [])
             ]
             artist = "; ".join(a for a in artists if a)
-            album_data = data.get("albumOfTrack") or {}
+            album_data = data_item.get("albumOfTrack") or {}
             album = album_data.get("name", "")
             covers = (album_data.get("coverArt") or {}).get("sources") or []
             if not covers:
-                covers = (data.get("coverArt") or {}).get("sources") or []
+                covers = (data_item.get("coverArt") or {}).get("sources") or []
             cover = ""
             if covers:
                 cover = max(covers, key=lambda s: s.get("width") or 0).get("url", "")
 
             duration_ms = (
-                (data.get("trackDuration") or {}).get("totalMilliseconds")
-                or (data.get("episodeDuration") or {}).get("totalMilliseconds")
+                (data_item.get("trackDuration") or {}).get("totalMilliseconds")
+                or (data_item.get("episodeDuration") or {}).get("totalMilliseconds")
                 or 0
             )
             rows.append(
@@ -56,14 +63,16 @@ def main() -> None:
                     "artist": artist,
                     "album": album,
                     "duration_ms": duration_ms,
-                    "spotify_uri": data.get("uri", ""),
+                    "spotify_uri": data_item.get("uri", ""),
                     "cover_url": cover,
-                    "playable": str((data.get("playability") or {}).get("playable", "")).lower(),
+                    "playable": str(
+                        (data_item.get("playability") or {}).get("playable", "")
+                    ).lower(),
                 }
             )
 
     fields = list(rows[0].keys())
-    with (DATA / "wanted.csv").open("w", newline="", encoding="utf-8") as handle:
+    with (data / "wanted.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
         writer.writeheader()
         writer.writerows(rows)

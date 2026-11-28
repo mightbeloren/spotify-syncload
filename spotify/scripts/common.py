@@ -3,11 +3,16 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 import unicodedata
 from difflib import SequenceMatcher
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+REPO = ROOT.parent
+sys.path.insert(0, str(REPO))
+
+from playlists_config import ensure_dirs, select_playlists as _select  # noqa: E402
 
 # Redirect every cache/config location we control into the project.
 CACHE = ROOT / ".cache"
@@ -19,17 +24,12 @@ for key, value in {
 }.items():
     os.environ[key] = value
 
-DATA = ROOT / "data"
-MUSIC = ROOT / "music"
 LOGS = ROOT / "logs"
 DOWNLOAD_TMP = CACHE / "dl"
 YT_CACHE = CACHE / "yt-dlp"
 
-for directory in (DATA, MUSIC, LOGS, DOWNLOAD_TMP, YT_CACHE, CACHE / "config", CACHE / "tmp"):
+for directory in (LOGS, DOWNLOAD_TMP, YT_CACHE, CACHE / "config", CACHE / "tmp"):
     directory.mkdir(parents=True, exist_ok=True)
-
-PLAYLIST_ID = "5AsQMFMqRw5QCoRQgAEexY"
-PLAYLIST_URL = f"https://open.spotify.com/playlist/{PLAYLIST_ID}"
 
 _BAD_CHARS = re.compile(r'[\\/:*?"<>|\x00-\x1f]')
 
@@ -54,3 +54,20 @@ def similarity(a: str, b: str) -> float:
     if a == b:
         return 1.0
     return SequenceMatcher(None, a, b).ratio()
+
+
+def get_playlist(selector: str | None) -> dict:
+    """Resolve one playlist from the root registry and ensure its folders exist."""
+    matches = _select(selector)
+    if not matches:
+        raise ValueError("no playlists configured; add one with scripts/playlists.py add <url>")
+    playlist = matches[0]
+    ensure_dirs(playlist)
+    return playlist
+
+
+def all_playlists() -> list[dict]:
+    playlists = _select(None)
+    for playlist in playlists:
+        ensure_dirs(playlist)
+    return playlists
