@@ -2,12 +2,11 @@
 """Read-only status report for the cloud-sync project.
 
 Agent-friendly: `--json` prints one JSON object to stdout, exits 0 on success
-and 1 with the error on stderr. Never logs in interactively or starts a sync.
+and 1 with the error on stderr. Never starts a sync or download.
 
 Usage:
     .venv/bin/python scripts/status.py
     .venv/bin/python scripts/status.py --json
-    .venv/bin/python scripts/status.py --json --mega
 """
 from __future__ import annotations
 
@@ -17,8 +16,7 @@ import json
 import sys
 from pathlib import Path
 
-from common import MUSIC_LINKS, SPOTIFY_PROJECT, UPLOAD_ROOTS
-from mega_upload import ENV_PATH, SESSION_PATH
+from common import MUSIC_LINKS, SPOTIFY_PROJECT
 from repair import spotify_missing
 
 SPOTIFY_DATA = SPOTIFY_PROJECT / "data"
@@ -63,60 +61,6 @@ def _spotify() -> dict:
     }
 
 
-def _mega(enabled: bool) -> dict:
-    result = {
-        "session_file_exists": SESSION_PATH.exists(),
-        "env_file_exists": ENV_PATH.exists(),
-        "checked": enabled,
-        "folders": [],
-    }
-    if not enabled:
-        result["note"] = "pass --mega to count remote files using the cached session"
-        return result
-
-    from mega import Mega
-
-    from mega_upload import _cached_client, _files_at, _folder_handle
-
-    client = _cached_client(forget_bad=False)
-    if client is None:
-        result["error"] = "no usable cached session; run sync once interactively or set MEGA_EMAIL/MEGA_PASSWORD"
-        return result
-
-    files = client.get_files()
-    for local_root, parts in UPLOAD_ROOTS:
-        parent = client.root_id
-        for part in parts:
-            parent = _folder_handle(files, parent, part, {})
-            if parent is None:
-                break
-        folder = {
-            "remote_path": "/" + "/".join(parts),
-            "local_path": str(local_root),
-            "exists_remote": parent is not None,
-            "files": 0,
-            "bytes": 0,
-        }
-        if parent is not None:
-            seen = set()
-            queue = [parent]
-            while queue:
-                current = queue.pop()
-                if current in seen:
-                    continue
-                seen.add(current)
-                for node in files.values():
-                    if node.get("p") != current:
-                        continue
-                    if node.get("t") == 0:
-                        folder["files"] += 1
-                        folder["bytes"] += int(node.get("s") or 0)
-                    elif node.get("t") == 1:
-                        queue.append(node["h"])
-        result["folders"].append(folder)
-    return result
-
-
 def _running_downloads() -> list[str]:
     found = []
     for proc in Path("/proc").iterdir():
@@ -131,13 +75,12 @@ def _running_downloads() -> list[str]:
     return found
 
 
-def build_report(mega: bool = False) -> dict:
+def build_report() -> dict:
     return {
         "project": str(Path(__file__).resolve().parents[1]),
         "python": sys.executable,
         "layout": _layout(),
         "spotify": _spotify(),
-        "mega": _mega(mega),
         "download_running": _running_downloads(),
     }
 
@@ -145,11 +88,10 @@ def build_report(mega: bool = False) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="print JSON instead of text")
-    parser.add_argument("--mega", action="store_true", help="count remote MEGA files (cached session only)")
     args = parser.parse_args()
 
     try:
-        report = build_report(mega=args.mega)
+        report = build_report()
     except Exception as exc:
         print(f"status failed: {type(exc).__name__}: {exc}", file=sys.stderr)
         sys.exit(1)
@@ -161,7 +103,6 @@ def main() -> None:
         for item in report["layout"]:
             print(f"layout: {item['link']} -> {item['target']} ({item['file_count']} files)")
         print(f"spotify: {report['spotify']}")
-        print(f"mega: {report['mega']}")
         print(f"download_running: {report['download_running']}")
 
 

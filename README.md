@@ -1,17 +1,17 @@
-# Cloud sync — Spotify to MEGA
+# Cloud sync — Spotify playlist archive
 
-One repository holds the Spotify playlist archive, its downloader, and the
-incremental MEGA API uploader. No MEGAcmd/CLI is used.
+One repository holds the Spotify playlist archive and its downloader. The
+playlist is read from Spotify, candidates are found on YouTube with confidence
+scoring, and audio is downloaded locally with embedded thumbnail and lyrics.
 
 ## Layout
 
 ```text
 cloud-sync/
-├── scripts/                  sync, status, repair, MEGA uploader
+├── scripts/                  sync, status, repair helpers
 │   ├── sync.py
 │   ├── status.py
 │   ├── repair.py
-│   ├── mega_upload.py
 │   └── common.py
 ├── spotify/                  Spotify archive and downloader
 │   ├── scripts/
@@ -19,18 +19,11 @@ cloud-sync/
 │   └── music/My playlist #1/
 ├── Music/
 │   └── Spotify/My Playlist #1  -> spotify/music/My playlist #1
-├── .venv/                    one venv for all Python work
-└── data/ / .env              gitignored MEGA state and credentials
+└── .venv/                    one venv for all Python work
 ```
 
 The `Music/...` entry is a symlink created by `scripts/common.py`; audio is not
-duplicated. MEGA destination (playlist name read from `playlist_meta.json`):
-
-```text
-/Music/spotify/<playlist name>/
-```
-
-For the current playlist that is `/Music/spotify/My playlist #1/`.
+duplicated.
 
 ## One-time setup
 
@@ -41,7 +34,6 @@ cd /home/loren/Work/cloud-sync
 python3 -m venv .venv
 PIP_CACHE_DIR="$PWD/.cache/pip" TMPDIR="$PWD/.cache/tmp" \
   .venv/bin/python -m pip install \
-    mega.py-v2 \
     spotapi==1.2.8 \
     yt-dlp==2026.11.23 \
     yt-dlp-ejs==0.8.0 \
@@ -59,15 +51,13 @@ Safe, read-only status check:
 ```bash
 cd /home/loren/Work/cloud-sync
 .venv/bin/python scripts/status.py --json
-.venv/bin/python scripts/status.py --json --mega   # count remote MEGA files
 ```
 
 If `download_running` is non-empty, wait — do not start a sync.
 
 ## Usage
 
-Check the playlist against files on disk, repair what is missing, then upload
-to MEGA:
+Check the playlist against files on disk, repair what is missing, and download:
 
 ```bash
 cd /home/loren/Work/cloud-sync
@@ -77,12 +67,8 @@ cd /home/loren/Work/cloud-sync
 Common variants:
 
 ```bash
-.venv/bin/python scripts/sync.py --download-only   # no MEGA upload
-.venv/bin/python scripts/sync.py --upload-only     # only push current files
-.venv/bin/python scripts/sync.py --dry-run         # print what would happen
-.venv/bin/python scripts/sync.py --replace-changed # only when asked
-.venv/bin/python scripts/sync.py --forget-session  # only when asked
-.venv/bin/python scripts/sync.py --no-repair       # skip missing-file detection
+.venv/bin/python scripts/sync.py --dry-run     # print what would happen
+.venv/bin/python scripts/sync.py --no-repair   # skip missing-file detection
 ```
 
 Manual Spotify-only commands:
@@ -103,27 +89,6 @@ Repair is on by default:
 - Low-confidence matches are kept and downloaded. `needs_review` is set when
   score < 0.70 or duration difference > 10s, and `spotify/data/review.csv` is
   regenerated every run.
-
-The MEGA uploader skips files already present with the same name and size. It
-never deletes remote files; changed files need `--replace-changed`.
-
-## MEGA login
-
-First real upload logs in and caches the session in `data/mega-session.json`
-(chmod 600, gitignored). For agent-run sessions, create the gitignored `.env`
-file yourself in your own terminal:
-
-```bash
-cd /home/loren/Work/cloud-sync
-cat > .env <<'EOF'
-MEGA_EMAIL=you@example.com
-MEGA_PASSWORD=...
-EOF
-chmod 600 .env
-```
-
-Never paste the password into chat. The Python library does not support MEGA
-two-factor authentication.
 
 ## Agent instructions
 
