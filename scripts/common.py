@@ -12,20 +12,16 @@ DATA = ROOT / "data"
 MUSIC = ROOT / "Music"
 
 SPOTIFY_PROJECT = ROOT / "spotify"
-SOUNDCLOUD_PROJECT = ROOT / "soundcloud"
 
 SPOTIFY_PYTHON = str(ROOT / ".venv/bin/python")
-SOUNDCLOUD_PYTHON = str(ROOT / ".venv/bin/python")
 
 # (friendly path in this project, actual archive folder inside this repo)
 MUSIC_LINKS = {
     MUSIC / "Spotify" / "My Playlist #1": SPOTIFY_PROJECT / "music" / "My playlist #1",
-    MUSIC / "Soundcloud" / "Likes": SOUNDCLOUD_PROJECT / "music" / "Likes",
 }
 
 UPLOAD_ROOTS = [
     (MUSIC / "Spotify" / "My Playlist #1", ["Audio", "Spotify", "My Playlist #1"]),
-    (MUSIC / "Soundcloud" / "Likes", ["Audio", "Soundcloud", "Likes"]),
 ]
 
 for directory in (CACHE, DATA, MUSIC):
@@ -37,7 +33,7 @@ os.environ.setdefault("TMPDIR", str(CACHE / "tmp"))
 
 
 def ensure_layout() -> None:
-    """Expose both archives under Music/ without copying any audio."""
+    """Expose the Spotify archive under Music/ without copying any audio."""
     for link, target in MUSIC_LINKS.items():
         link.parent.mkdir(parents=True, exist_ok=True)
         relative_target = Path(os.path.relpath(target, link.parent))

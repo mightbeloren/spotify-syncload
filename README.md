@@ -1,46 +1,33 @@
-# Cloud sync — single repository
+# Cloud sync — Spotify to MEGA
 
-One repository now holds everything:
-
-- the Spotify playlist archive and its downloader
-- the SoundCloud Likes archive and its downloader
-- the combined sync/status commands
-- the incremental MEGA API uploader
-
-No sibling repositories are required, and **no MEGAcmd/CLI is installed**.
+One repository holds the Spotify playlist archive, its downloader, and the
+incremental MEGA API uploader. No MEGAcmd/CLI is used.
 
 ## Layout
 
 ```text
 cloud-sync/
-├── scripts/                  combined sync, status, repair, MEGA uploader
+├── scripts/                  sync, status, repair, MEGA uploader
 │   ├── sync.py
 │   ├── status.py
 │   ├── repair.py
 │   ├── mega_upload.py
 │   └── common.py
-├── spotify/                  Spotify project (moved from spotify-archive)
+├── spotify/                  Spotify archive and downloader
 │   ├── scripts/
 │   ├── data/
 │   └── music/My playlist #1/
-├── soundcloud/               SoundCloud project (moved from soundcloud-archive)
-│   ├── scripts/
-│   ├── data/
-│   ├── cookies/
-│   └── music/Likes/
 ├── Music/
-│   ├── Spotify/My Playlist #1  -> spotify/music/My playlist #1
-│   └── Soundcloud/Likes        -> soundcloud/music/Likes
+│   └── Spotify/My Playlist #1  -> spotify/music/My playlist #1
 ├── .venv/                    one venv for all Python work
 └── data/ / .env              gitignored MEGA state and credentials
 ```
 
-The `Music/...` entries are symlinks created by `scripts/common.py`; audio is
-not duplicated. MEGA destinations are:
+The `Music/...` entry is a symlink created by `scripts/common.py`; audio is not
+duplicated. MEGA destination:
 
 ```text
 /Audio/Spotify/My Playlist #1/
-/Audio/Soundcloud/Likes/
 ```
 
 ## One-time setup
@@ -71,15 +58,14 @@ Safe, read-only status check:
 cd /home/loren/Work/cloud-sync
 .venv/bin/python scripts/status.py --json
 .venv/bin/python scripts/status.py --json --mega   # count remote MEGA files
-.venv/bin/python scripts/status.py --json --live   # fetch current SoundCloud Likes
 ```
 
 If `download_running` is non-empty, wait — do not start a sync.
 
 ## Usage
 
-Check the playlist and Likes against files on disk, repair what is missing,
-then upload both folders to MEGA:
+Check the playlist against files on disk, repair what is missing, then upload
+to MEGA:
 
 ```bash
 cd /home/loren/Work/cloud-sync
@@ -92,37 +78,29 @@ Common variants:
 .venv/bin/python scripts/sync.py --download-only   # no MEGA upload
 .venv/bin/python scripts/sync.py --upload-only     # only push current files
 .venv/bin/python scripts/sync.py --dry-run         # print what would happen
-.venv/bin/python scripts/sync.py --limit 5         # first 5 SoundCloud likes only
-.venv/bin/python scripts/sync.py --sleep-requests 3 --fragments 1
 .venv/bin/python scripts/sync.py --replace-changed # only when asked
 .venv/bin/python scripts/sync.py --forget-session  # only when asked
 .venv/bin/python scripts/sync.py --no-repair       # skip missing-file detection
 ```
 
-Manual commands inside the single repo:
+Manual Spotify-only commands:
 
 ```bash
-# Spotify only
 .venv/bin/python spotify/scripts/sync.py
 .venv/bin/python spotify/scripts/match.py --retry-review
-
-# SoundCloud only
-.venv/bin/python soundcloud/scripts/download_likes.py
-.venv/bin/python soundcloud/scripts/download_likes.py --flat-playlist
-.venv/bin/python soundcloud/scripts/download_likes.py --refresh-cookies
+.venv/bin/python spotify/scripts/match.py --retry-missing
+.venv/bin/python spotify/scripts/download.py --format m4a --workers 4 --fragments 4
 ```
 
 ## Repair and review
 
 Repair is on by default:
 
-- **Spotify:** `status.csv` + `matches.csv` identify real tracks whose recorded
-  file is missing or failed; those are re-downloaded with the saved YouTube ID.
-  Low-confidence matches are kept and downloaded. `needs_review` is set when
+- `status.csv` + `matches.csv` identify real tracks whose recorded file is
+  missing or failed; those are re-downloaded with the saved YouTube ID.
+- Low-confidence matches are kept and downloaded. `needs_review` is set when
   score < 0.70 or duration difference > 10s, and `spotify/data/review.csv` is
   regenerated every run.
-- **SoundCloud:** current Likes are compared with expected numbered files;
-  missing ids are removed from `soundcloud/data/downloaded.txt` and refetched.
 
 The MEGA uploader skips files already present with the same name and size. It
 never deletes remote files; changed files need `--replace-changed`.

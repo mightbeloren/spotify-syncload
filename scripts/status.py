@@ -8,7 +8,6 @@ Usage:
     .venv/bin/python scripts/status.py
     .venv/bin/python scripts/status.py --json
     .venv/bin/python scripts/status.py --json --mega
-    .venv/bin/python scripts/status.py --json --live
 """
 from __future__ import annotations
 
@@ -18,15 +17,9 @@ import json
 import sys
 from pathlib import Path
 
-from common import (
-    MUSIC,
-    MUSIC_LINKS,
-    SOUNDCLOUD_PROJECT,
-    SPOTIFY_PROJECT,
-    UPLOAD_ROOTS,
-)
+from common import MUSIC_LINKS, SPOTIFY_PROJECT, UPLOAD_ROOTS
 from mega_upload import ENV_PATH, SESSION_PATH
-from repair import SOUNDCLOUD_ARCHIVE, SOUNDCLOUD_MUSIC, spotify_missing, soundcloud_likes, soundcloud_missing
+from repair import spotify_missing
 
 SPOTIFY_DATA = SPOTIFY_PROJECT / "data"
 
@@ -36,10 +29,6 @@ def _rows(path: Path) -> list[dict]:
         return []
     with path.open(encoding="utf-8") as handle:
         return list(csv.DictReader(handle))
-
-
-def _count_file(path: Path) -> int:
-    return sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.strip()) if path.exists() else 0
 
 
 def _layout() -> list[dict]:
@@ -71,31 +60,6 @@ def _spotify() -> dict:
         "missing_or_failed_on_disk": len(missing),
         "missing_indices_sample": missing[:20],
         "review_csv_exists": (SPOTIFY_DATA / "review.csv").exists(),
-    }
-
-
-def _soundcloud(live: bool) -> dict:
-    likes_path = SOUNDCLOUD_PROJECT / "data" / "likes-tracks.txt"
-    if live:
-        urls = [entry[2] for entry in soundcloud_likes()]
-        source = "live"
-    else:
-        urls = (
-            [line.strip() for line in likes_path.read_text(encoding="utf-8").splitlines() if line.strip()]
-            if likes_path.exists() else []
-        )
-        source = "local likes-tracks.txt"
-    entries = [(str(i), url, url) for i, url in enumerate(urls, 1)]
-    missing = soundcloud_missing(entries)
-    cookie_path = SOUNDCLOUD_PROJECT / "cookies" / "soundcloud.txt"
-    return {
-        "liked_tracks": len(urls),
-        "list_source": source,
-        "download_archive_entries": _count_file(SOUNDCLOUD_ARCHIVE),
-        "files_on_disk": sum(1 for f in SOUNDCLOUD_MUSIC.iterdir() if f.is_file()) if SOUNDCLOUD_MUSIC.exists() else 0,
-        "missing_on_disk": len(missing),
-        "missing_sample": [url for _id, _title, url in missing[:10]],
-        "cookies_exist": cookie_path.exists(),
     }
 
 
@@ -162,23 +126,17 @@ def _running_downloads() -> list[str]:
             cmdline = (proc / "cmdline").read_bytes().replace(b"\x00", b" ").decode(errors="ignore")
         except OSError:
             continue
-        if "download_likes.py" in cmdline or "/usr/bin/yt-dlp" in cmdline:
+        if "spotify/scripts/download.py" in cmdline:
             found.append(cmdline.strip())
     return found
 
 
-def build_report(live: bool = False, mega: bool = False) -> dict:
+def build_report(mega: bool = False) -> dict:
     return {
         "project": str(Path(__file__).resolve().parents[1]),
         "python": sys.executable,
-        "siblings": {
-            "spotify_archive_exists": SPOTIFY_PROJECT.exists(),
-            "soundcloud_archive_exists": SOUNDCLOUD_PROJECT.exists(),
-            "spotify_venv_exists": (SPOTIFY_PROJECT / ".venv/bin/python").exists(),
-        },
         "layout": _layout(),
         "spotify": _spotify(),
-        "soundcloud": _soundcloud(live),
         "mega": _mega(mega),
         "download_running": _running_downloads(),
     }
@@ -188,11 +146,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="print JSON instead of text")
     parser.add_argument("--mega", action="store_true", help="count remote MEGA files (cached session only)")
-    parser.add_argument("--live", action="store_true", help="fetch current SoundCloud Likes over the network")
     args = parser.parse_args()
 
     try:
-        report = build_report(live=args.live, mega=args.mega)
+        report = build_report(mega=args.mega)
     except Exception as exc:
         print(f"status failed: {type(exc).__name__}: {exc}", file=sys.stderr)
         sys.exit(1)
@@ -201,11 +158,9 @@ def main() -> None:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
         print(f"project: {report['project']}")
-        print(f"siblings: {report['siblings']}")
         for item in report["layout"]:
             print(f"layout: {item['link']} -> {item['target']} ({item['file_count']} files)")
         print(f"spotify: {report['spotify']}")
-        print(f"soundcloud: {report['soundcloud']}")
         print(f"mega: {report['mega']}")
         print(f"download_running: {report['download_running']}")
 
