@@ -1,6 +1,7 @@
 """Shared paths, symlink layout, and subprocess helpers."""
 from __future__ import annotations
 
+import json
 import os
 import shlex
 import subprocess
@@ -20,8 +21,15 @@ MUSIC_LINKS = {
     MUSIC / "Spotify" / "My Playlist #1": SPOTIFY_PROJECT / "music" / "My playlist #1",
 }
 
+def _playlist_name() -> str:
+    meta_path = SPOTIFY_PROJECT / "data" / "playlist_meta.json"
+    if meta_path.exists():
+        return json.loads(meta_path.read_text(encoding="utf-8")).get("name", "My playlist #1")
+    return "My playlist #1"
+
+
 UPLOAD_ROOTS = [
-    (MUSIC / "Spotify" / "My Playlist #1", ["Audio", "Spotify", "My Playlist #1"]),
+    (MUSIC / "Spotify" / "My Playlist #1", ["Music", "spotify", _playlist_name()]),
 ]
 
 for directory in (CACHE, DATA, MUSIC):

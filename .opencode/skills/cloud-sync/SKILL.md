@@ -70,7 +70,8 @@ It performs, in order:
 1. Spotify missing-file repair using saved YouTube IDs
 2. `spotify/data/review.csv` refresh
 3. Spotify playlist sync with the existing scoring/confidence check
-4. Incremental MEGA upload of `Music/Spotify/My Playlist #1`
+4. Incremental MEGA upload of `Music/Spotify/My Playlist #1` to
+   `/Music/spotify/<playlist name>/`
 
 Low-confidence Spotify matches are kept, not discarded.
 

@@ -15,10 +15,10 @@ cloud-sync/
 └── data/ / .env
 ```
 
-MEGA destination:
+MEGA destination (playlist name read from `spotify/data/playlist_meta.json`):
 
 ```text
-/Audio/Spotify/My Playlist #1/
+/Music/spotify/<playlist name>/
 ```
 
 ## Golden rules
@@ -84,7 +84,8 @@ It:
 1. Re-downloads Spotify tracks missing on disk via saved YouTube IDs.
 2. Refreshes `spotify/data/review.csv`.
 3. Runs the Spotify playlist sync with the existing scoring/confidence check.
-4. Uploads new files to MEGA, skipping identical remote files.
+4. Uploads new files to `/Music/spotify/<playlist name>/` on MEGA, skipping
+   identical remote files.
 
 ### Variants
 

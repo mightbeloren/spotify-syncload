@@ -24,11 +24,13 @@ cloud-sync/
 ```
 
 The `Music/...` entry is a symlink created by `scripts/common.py`; audio is not
-duplicated. MEGA destination:
+duplicated. MEGA destination (playlist name read from `playlist_meta.json`):
 
 ```text
-/Audio/Spotify/My Playlist #1/
+/Music/spotify/<playlist name>/
 ```
+
+For the current playlist that is `/Music/spotify/My playlist #1/`.
 
 ## One-time setup
 
