@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import shutil
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -42,34 +43,51 @@ def append_status(row: dict, data: Path) -> None:
 
 
 def get_lyrics(name: str, artist: str, album: str, duration_ms: int) -> str:
-    first_artist = artist.split(";")[0] if artist else ""
-    try:
-        params = {"track_name": name, "artist_name": first_artist}
-        if album:
-            params["album_name"] = album
-        if duration_ms:
-            params["duration"] = round(duration_ms / 1000)
-        response = requests.get("https://api.lrclib.net/api/get", params=params, timeout=5)
-        if response.ok:
-            lyrics = (response.json().get("plainLyrics") or "").strip()
-            if lyrics:
-                return lyrics
-    except Exception:
-        pass
-    try:
-        url = (
-            "https://api.lyrics.ovh/v1/"
-            + quote(first_artist, safe="")
-            + "/"
-            + quote(name, safe="")
-        )
-        response = requests.get(url, timeout=15)
-        if response.ok:
-            lyrics = (response.json().get("lyrics") or "").strip()
-            if lyrics and not lyrics.lower().startswith("instrumental"):
-                return lyrics
-    except Exception:
-        pass
+    """Find lyrics, trying every credited artist and cleaned-up title variants."""
+    artists = [part.strip() for part in artist.split(";") if part.strip()] or [""]
+    titles = [name.strip()]
+    base = re.sub(
+        r"\s*[-\[(]\s*(?:super\s+|very\s+)?"
+        r"(?:slowed|sped\s*up|reverb|remix|edit|version|mix).*$",
+        "", name, flags=re.IGNORECASE,
+    ).strip()
+    if base and base not in titles:
+        titles.append(base)
+    shortened = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
+    if shortened and shortened not in titles:
+        titles.append(shortened)
+
+    for title in titles:
+        for person in artists:
+            try:
+                params = {"track_name": title, "artist_name": person}
+                if album and title == name:
+                    params["album_name"] = album
+                if duration_ms and title == name:
+                    params["duration"] = round(duration_ms / 1000)
+                response = requests.get(
+                    "https://api.lrclib.net/api/get", params=params, timeout=5
+                )
+                if response.ok:
+                    lyrics = (response.json().get("plainLyrics") or "").strip()
+                    if lyrics:
+                        return lyrics
+            except Exception:
+                pass
+        try:
+            url = (
+                "https://api.lyrics.ovh/v1/"
+                + quote(artists[0], safe="")
+                + "/"
+                + quote(title, safe="")
+            )
+            response = requests.get(url, timeout=10)
+            if response.ok:
+                lyrics = (response.json().get("lyrics") or "").strip()
+                if lyrics and not lyrics.lower().startswith("instrumental"):
+                    return lyrics
+        except Exception:
+            pass
     return ""
 
 
