@@ -31,14 +31,17 @@ def spotify_missing(data: Path) -> list[int]:
             latest[row["idx"]] = row
 
     missing: set[int] = set()
-    for idx, status in latest.items():
-        match = matches.get(idx, {})
+    for idx, match in matches.items():
         if match.get("kind") != "track" or not match.get("name", "").strip():
             continue
         if not match.get("yt_id"):
             continue
-        recorded = Path(status.get("file", ""))
-        if status.get("status") == "ok" and recorded.exists():
+        status = latest.get(idx)
+        if (
+            status
+            and status.get("status") == "ok"
+            and Path(status.get("file", "")).exists()
+        ):
             continue
         missing.add(int(idx))
     return sorted(missing)
